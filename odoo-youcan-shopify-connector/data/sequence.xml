@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Sequence definitions for ecommerce connector -->
+    <!-- This file was created to resolve FileNotFoundError during module upgrade -->
+    <!-- Add sequence definitions here if needed -->
+</odoo>

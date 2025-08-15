@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- ========================================================= -->
+    <!-- LISTE des connecteurs (with decorations)                  -->
+    <!-- ========================================================= -->
+    <record id="view_ecom_connector_tree" model="ir.ui.view">
+    <field name="name">ecom.connector.tree</field>
+    <field name="model">ecom.connector</field>
+    <field name="arch" type="xml">
+        <tree decoration-success="access_token or shop_token"
+              decoration-danger="not access_token and not shop_token">
+
+            <!-- Icône « maillon » pour le connecteur -->
+            <field name="name" widget="badge" string="🔗 Connecteur"/>
+
+            <!-- Icône « globe » pour la plateforme -->
+            <field name="platform" widget="badge" string="🌐 Plateforme"/>
+
+            <field name="access_token" invisible="1"/>
+            <field name="shop_token"  invisible="1"/>
+        </tree>
+    </field>
+</record>
+
+
+    <!-- ========================================================= -->
+    <!-- FORMULAIRE connecteur (unchanged)                        -->
+    <!-- ========================================================= -->
+    <record id="view_ecom_connector_form" model="ir.ui.view">
+        <field name="name">ecom.connector.form</field>
+        <field name="model">ecom.connector</field>
+        <field name="arch" type="xml">
+            <form string="Connecteur e‑commerce">
+
+                <header>
+                    <!-- 1⃣  Autoriser -->
+                    <button name="action_authorize" type="object" class="btn-primary"
+                            string="Autoriser"
+                            if="(platform == 'youcan'  and not access_token) or
+                                (platform == 'shopify' and not shop_token)"/>
+
+                    <!-- 2⃣  Sync produits -->
+                    <button name="action_sync_products" type="object" class="btn-secondary"
+                            string="Sync produits"
+                            if="(platform == 'youcan'  and  access_token) or
+                                (platform == 'shopify' and  shop_token)"/>
+
+                    <!-- 3⃣  Sync commandes -->
+                    <button name="action_sync_orders"  type="object" class="btn-secondary"
+                            string="Sync commandes"
+                            if="(platform == 'youcan'  and  access_token) or
+                                (platform == 'shopify' and  shop_token)"/>
+                </header>
+
+                <sheet>
+                    <!-- Infos générales -->
+                    <group>
+                        <field name="name"/>
+                        <field name="platform"/>
+                    </group>
+
+                    <!-- Paramètres YouCan -->
+                    <group string="YouCan" invisible="platform != 'youcan'">
+                        <field name="client_id"/>
+                        <field name="client_secret" password="True"/>
+                        <field name="access_token"  readonly="1"/>
+                        <field name="refresh_token" readonly="1"/>
+                        <field name="expires_at"    readonly="1"/>
+                    </group>
+
+                    <!-- Paramètres Shopify -->
+                    <group string="Shopify" invisible="platform != 'shopify'">
+                        <field name="shop_domain" placeholder="myshop.myshopify.com"/>
+                        <field name="api_key"/>
+                        <field name="api_secret" password="True"/>
+                        <field name="shop_token" readonly="1"/>
+                    </group>
+
+                    <!-- Historique de synchronisation -->
+                    <group string="Dernière synchronisation">
+                        <field name="last_sync_products" readonly="1"/>
+                        <field name="last_sync_orders"   readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ========================================================= -->
+    <!-- ACTION menu (unchanged)                                  -->
+    <!-- ========================================================= -->
+    <record id="action_ecom_connector" model="ir.actions.act_window">
+        <field name="name">Connecteurs</field>
+        <field name="res_model">ecom.connector</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

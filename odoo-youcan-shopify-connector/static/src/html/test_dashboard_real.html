@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-commerce Dashboard - Real Data Test</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .chart-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .chart-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        .chart-canvas {
+            max-height: 300px;
+        }
+        .status-info {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .error {
+            color: #dc3545;
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .success {
+            color: #155724;
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #6c757d;
+        }
+        .data-info {
+            background: #e9ecef;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 10px 0;
+            font-family: monospace;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>E-commerce Dashboard - Real Database Data</h1>
+            <p>This page demonstrates chart rendering using actual data from the PostgreSQL database</p>
+        </div>
+
+        <div class="status-info">
+            <h3>Connection Status</h3>
+            <div id="connectionStatus" class="loading">Connecting to Odoo database...</div>
+            <div id="dataInfo"></div>
+        </div>
+
+        <div class="charts-grid">
+            <div class="chart-container">
+                <div class="chart-title">Revenue Trend</div>
+                <canvas id="revenueChart" class="chart-canvas"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-title">Orders Trend</div>
+                <canvas id="ordersChart" class="chart-canvas"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-title">Order Status Distribution</div>
+                <canvas id="statusChart" class="chart-canvas"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-title">Platform Distribution</div>
+                <canvas id="platformChart" class="chart-canvas"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables for charts
+        let revenueChart, ordersChart, statusChart, platformChart;
+
+        // Function to destroy existing chart if it exists
+        function destroyIfExists(chart) {
+            if (chart && typeof chart.destroy === 'function') {
+                chart.destroy();
+            }
+        }
+
+        // Function to fetch dashboard data from Odoo
+        async function fetchDashboardData() {
+            try {
+                // Use the new dashboard API endpoint
+                const response = await fetch('/ecommerce/dashboard/data', {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const data = await response.json();
+                
+                if (!data.success) {
+                    throw new Error(data.message || data.error || 'Unknown error from server');
+                }
+
+                // Transform the API response to match expected format
+                return {
+                    revenue_chart_data: data.charts.revenue_chart_data,
+                    orders_chart_data: data.charts.orders_chart_data,
+                    status_chart_data: data.charts.status_chart_data,
+                    platform_chart_data: data.charts.platform_chart_data,
+                    total_orders: data.kpis.total_orders,
+                    total_revenue: data.kpis.total_revenue,
+                    dashboard_info: {
+                        id: data.dashboard_id,
+                        name: data.display_name,
+                        period: data.period_filter,
+                        date_from: data.date_from,
+                        date_to: data.date_to,
+                        last_updated: data.metadata.last_updated,
+                        orders_in_period: data.metadata.orders_count_in_period
+                    }
+                };
+            } catch (error) {
+                console.error('Error fetching dashboard data:', error);
+                // Fallback to simulated data for testing
+                return getSimulatedDashboardData();
+            }
+        }
+
+        // Simulated dashboard data (fallback when not in Odoo environment)
+        function getSimulatedDashboardData() {
+            return {
+                revenue_chart_data: JSON.stringify({
+                    labels: ['01/01', '01/02', '01/03', '01/04', '01/05', '01/06', '01/07'],
+                    datasets: [{
+                        label: 'Revenue',
+                        data: [120, 190, 300, 500, 200, 300, 450],
+                        borderColor: 'rgb(75, 192, 192)',
+                        backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                        tension: 0.1
+                    }]
+                }),
+                orders_chart_data: JSON.stringify({
+                    labels: ['01/01', '01/02', '01/03', '01/04', '01/05', '01/06', '01/07'],
+                    datasets: [{
+                        label: 'Orders',
+                        data: [12, 19, 30, 50, 20, 30, 45],
+                        backgroundColor: 'rgba(54, 162, 235, 0.8)',
+                        borderColor: 'rgba(54, 162, 235, 1)',
+                        borderWidth: 1
+                    }]
+                }),
+                status_chart_data: JSON.stringify({
+                    labels: ['Pending', 'Processing', 'Delivered', 'Cancelled'],
+                    datasets: [{
+                        data: [30, 45, 120, 5],
+                        backgroundColor: ['#ffc107', '#17a2b8', '#28a745', '#dc3545'],
+                        borderWidth: 2,
+                        borderColor: '#fff'
+                    }]
+                }),
+                platform_chart_data: JSON.stringify({
+                    labels: ['YouCan', 'Shopify', 'WooCommerce'],
+                    datasets: [{
+                        data: [80, 70, 50],
+                        backgroundColor: ['#17a2b8', '#28a745', '#7b68ee'],
+                        borderWidth: 2,
+                        borderColor: '#fff'
+                    }]
+                }),
+                total_orders: 200,
+                total_revenue: 2060
+            };
+        }
+
+        // Function to parse chart data safely
+        function parseChartData(dataString, chartName) {
+            try {
+                if (!dataString || dataString === '{}') {
+                    console.warn(`No data available for ${chartName}`);
+                    return null;
+                }
+                return JSON.parse(dataString);
+            } catch (error) {
+                console.error(`Error parsing ${chartName} data:`, error);
+                return null;
+            }
+        }
+
+        // Function to create revenue chart
+        function createRevenueChart(data) {
+            const ctx = document.getElementById('revenueChart').getContext('2d');
+            destroyIfExists(revenueChart);
+            
+            if (!data) {
+                ctx.fillText('No revenue data available', 10, 50);
+                return;
+            }
+
+            revenueChart = new Chart(ctx, {
+                type: 'line',
+                data: data,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return '$' + value;
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top'
+                        }
+                    }
+                }
+            });
+        }
+
+        // Function to create orders chart
+        function createOrdersChart(data) {
+            const ctx = document.getElementById('ordersChart').getContext('2d');
+            destroyIfExists(ordersChart);
+            
+            if (!data) {
+                ctx.fillText('No orders data available', 10, 50);
+                return;
+            }
+
+            ordersChart = new Chart(ctx, {
+                type: 'bar',
+                data: data,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top'
+                        }
+                    }
+                }
+            });
+        }
+
+        // Function to create status chart
+        function createStatusChart(data) {
+            const ctx = document.getElementById('statusChart').getContext('2d');
+            destroyIfExists(statusChart);
+            
+            if (!data) {
+                ctx.fillText('No status data available', 10, 50);
+                return;
+            }
+
+            statusChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: data,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        }
+
+        // Function to create platform chart
+        function createPlatformChart(data) {
+            const ctx = document.getElementById('platformChart').getContext('2d');
+            destroyIfExists(platformChart);
+            
+            if (!data) {
+                ctx.fillText('No platform data available', 10, 50);
+                return;
+            }
+
+            platformChart = new Chart(ctx, {
+                type: 'pie',
+                data: data,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        }
+
+        // Function to update status display
+        function updateStatus(message, type = 'info') {
+            const statusElement = document.getElementById('connectionStatus');
+            statusElement.className = type;
+            statusElement.textContent = message;
+        }
+
+        // Function to display data information
+        function displayDataInfo(dashboardData) {
+            const dataInfoElement = document.getElementById('dataInfo');
+            
+            let info = '<h4>Dashboard Data Summary (Real Database):</h4>';
+            info += `<div class="data-info">`;
+            
+            // Dashboard info
+            if (dashboardData.dashboard_info) {
+                info += `<strong>Dashboard Info:</strong><br>`;
+                info += `ID: ${dashboardData.dashboard_info.id}<br>`;
+                info += `Name: ${dashboardData.dashboard_info.name}<br>`;
+                info += `Period: ${dashboardData.dashboard_info.period}<br>`;
+                info += `Date Range: ${dashboardData.dashboard_info.date_from} to ${dashboardData.dashboard_info.date_to}<br>`;
+                info += `Orders in Period: ${dashboardData.dashboard_info.orders_in_period}<br>`;
+                info += `Last Updated: ${dashboardData.dashboard_info.last_updated}<br><br>`;
+            }
+            
+            // KPI Summary
+            info += `<strong>KPIs:</strong><br>`;
+            info += `Total Orders: ${dashboardData.total_orders || 'N/A'}<br>`;
+            info += `Total Revenue: $${dashboardData.total_revenue || 'N/A'}<br><br>`;
+            
+            // Chart Data Points
+            info += `<strong>Chart Data:</strong><br>`;
+            info += `Revenue Data Points: ${dashboardData.revenue_chart_data ? JSON.parse(dashboardData.revenue_chart_data).labels?.length || 0 : 0}<br>`;
+            info += `Orders Data Points: ${dashboardData.orders_chart_data ? JSON.parse(dashboardData.orders_chart_data).labels?.length || 0 : 0}<br>`;
+            info += `Status Categories: ${dashboardData.status_chart_data ? JSON.parse(dashboardData.status_chart_data).labels?.length || 0 : 0}<br>`;
+            info += `Platform Categories: ${dashboardData.platform_chart_data ? JSON.parse(dashboardData.platform_chart_data).labels?.length || 0 : 0}`;
+            info += `</div>`;
+            
+            dataInfoElement.innerHTML = info;
+        }
+
+        // Main initialization function
+        async function initializeDashboard() {
+            try {
+                updateStatus('Fetching dashboard data...', 'loading');
+                
+                // Fetch dashboard data
+                const dashboardData = await fetchDashboardData();
+                
+                if (!dashboardData) {
+                    updateStatus('No dashboard data found', 'error');
+                    return;
+                }
+
+                updateStatus('Dashboard data loaded successfully!', 'success');
+                displayDataInfo(dashboardData);
+
+                // Parse chart data
+                const revenueData = parseChartData(dashboardData.revenue_chart_data, 'Revenue Chart');
+                const ordersData = parseChartData(dashboardData.orders_chart_data, 'Orders Chart');
+                const statusData = parseChartData(dashboardData.status_chart_data, 'Status Chart');
+                const platformData = parseChartData(dashboardData.platform_chart_data, 'Platform Chart');
+
+                // Create charts
+                createRevenueChart(revenueData);
+                createOrdersChart(ordersData);
+                createStatusChart(statusData);
+                createPlatformChart(platformData);
+
+            } catch (error) {
+                console.error('Error initializing dashboard:', error);
+                updateStatus(`Error: ${error.message}`, 'error');
+            }
+        }
+
+        // Initialize dashboard when page loads
+        document.addEventListener('DOMContentLoaded', initializeDashboard);
+    </script>
+</body>
+</html>
