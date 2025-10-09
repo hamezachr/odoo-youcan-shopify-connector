@@ -1,0 +1,100 @@
+<odoo>
+    <!-- ===================== TREE VIEW ===================== -->
+    <record id="view_ecom_order_tree" model="ir.ui.view">
+        <field name="name">ecom.order.tree</field>
+        <field name="model">ecom.order</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name" widget="badge" string="📄 N°"/>
+                <field name="connector_id" widget="badge" string="🔗 Connecteur"/>
+                <field name="customer_name" widget="badge" class="bg-light text-dark" string="👤 Client"/>
+
+
+                <!-- Total en pill + couleurs seuils -->
+                <field name="total_amount" widget="badge" string="💰 Total"
+                       class="o_tag"
+                       decoration-danger="total_amount == 0"
+                       decoration-warning="total_amount &gt; 0 and total_amount &lt; 50"
+                       decoration-success="total_amount &gt;= 50"/>
+                <field name="currency_id" invisible="1"/>
+
+                <!-- Statut badge couleur : 1=En attente, 2=Complétée, 3=Annulée -->
+                <field name="status" string="📌 Statut" widget="badge"
+                       decoration-warning="status == '1'"
+                       decoration-success="status == '2'"
+                       decoration-danger="status == '3'"/>
+
+                <field name="date_order" widget="badge" string="🗓️ Date"/>
+            </tree>
+        </field>
+    </record>
+    <!-- ===================== FORM VIEW (inchangé) ===================== -->
+    <record id="view_ecom_order_form" model="ir.ui.view">
+        <field name="name">ecom.order.form</field>
+        <field name="model">ecom.order</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="external_id"/>
+                        <field name="status" widget="badge"/>
+                        <field name="connector_id"/>
+                    </group>
+                    <group>
+                        <field name="customer_name"/>
+                        <field name="total_amount" widget="monetary"
+                               options="{'currency_field': 'currency_id'}"/>
+                        <field name="date_order"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ===================== SEARCH VIEW ===================== -->
+    <record id="view_ecom_order_search" model="ir.ui.view">
+        <field name="name">ecom.order.search</field>
+        <field name="model">ecom.order</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="Numéro de commande"/>
+                <field name="customer_name" string="Client"/>
+                <field name="connector_id" string="Connecteur"/>
+                <field name="external_id" string="ID externe"/>
+                
+                <!-- Filtres par statut -->
+                <filter name="status_pending" string="En attente" domain="[('status', '=', '1')]"/>
+                <filter name="status_delivered" string="Livrées" domain="[('status', '=', '2')]"/>
+                <filter name="status_refused" string="Refusées" domain="[('status', '=', '3')]"/>
+                
+                <!-- Filtres par plateforme -->
+                <separator/>
+                <filter name="platform_youcan" string="YouCan" domain="[('connector_id.platform', '=', 'youcan')]"/>
+                <filter name="platform_shopify" string="Shopify" domain="[('connector_id.platform', '=', 'shopify')]"/>
+                
+                <!-- Filtres par montant -->
+                <separator/>
+                <filter name="amount_zero" string="Montant = 0" domain="[('total_amount', '=', 0)]"/>
+                <filter name="amount_low" string="Montant &lt; 50" domain="[('total_amount', '&gt;', 0), ('total_amount', '&lt;', 50)]"/>
+                <filter name="amount_high" string="Montant &gt;= 50" domain="[('total_amount', '&gt;=', 50)]"/>
+                
+                <!-- Groupes -->
+                <separator/>
+                <group expand="0" string="Grouper par">
+                    <filter name="group_status" string="Statut" context="{'group_by': 'status'}"/>
+                    <filter name="group_connector" string="Connecteur" context="{'group_by': 'connector_id'}"/>
+                    <filter name="group_date" string="Date" context="{'group_by': 'date_order'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ===================== ACTION ===================== -->
+    <record id="action_ecom_order" model="ir.actions.act_window">
+        <field name="name">Commandes e-commerce</field>
+        <field name="res_model">ecom.order</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_ecom_order_search"/>
+    </record>
+</odoo>

@@ -1,0 +1,20 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ecom_connector,ecom_connector,model_ecom_connector,base.group_user,1,1,1,1
+access_ecom_product,ecom_product,model_ecom_product,base.group_user,1,1,1,1
+access_ecom_order,ecom_order,model_ecom_order,base.group_user,1,1,1,1
+access_ecom_sync_log,ecom_sync_log,model_ecom_sync_log,base.group_user,1,1,1,1
+access_ecom_dashboard,ecom_dashboard,model_ecom_dashboard,base.group_user,1,1,1,1
+access_ecom_ai_chatbot,ecom_ai_chatbot,model_ecom_ai_chatbot,base.group_user,1,1,1,1
+access_ecom_ai_chat_message,ecom_ai_chat_message,model_ecom_ai_chat_message,base.group_user,1,1,1,1
+ecom_market_source_user,ecom.market.source user,model_ecom_market_source,base.group_user,1,1,1,1
+ecom_market_product_user,ecom.market.product user,model_ecom_market_product,base.group_user,1,1,1,1
+ecom_market_history_user,ecom.market.history user,model_ecom_market_history,base.group_user,1,0,0,0
+ecom_market_review_user,ecom.market.review user,model_ecom_market_review,base.group_user,1,1,1,1
+ecom_intel_wizard_user,ecom.intel.wizard user,model_ecom_intel_wizard,base.group_user,1,1,1,1
+ecom_add_connector_wizard_user,ecom.add.connector.wizard user,model_ecom_add_connector_wizard,base.group_user,1,1,1,1
+ecom_web_scraper_user,ecom.web.scraper user,model_ecom_web_scraper,base.group_user,1,1,1,1
+ecom_scraped_product_user,ecom.scraped.product user,model_ecom_scraped_product,base.group_user,1,1,1,1
+ecom_scraped_product_review_user,ecom.scraped.product.review user,model_ecom_scraped_product_review,base.group_user,1,1,1,1
+ecom_web_scraper_manager,ecom.web.scraper manager,model_ecom_web_scraper,base.group_system,1,1,1,1
+ecom_scraped_product_manager,ecom.scraped.product manager,model_ecom_scraped_product,base.group_system,1,1,1,1
+ecom_scraped_product_review_manager,ecom.scraped.product.review manager,model_ecom_scraped_product_review,base.group_system,1,1,1,1

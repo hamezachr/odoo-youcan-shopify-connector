@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Wizard Form View -->
+        <record id="view_ecom_add_connector_wizard_form" model="ir.ui.view">
+            <field name="name">ecom.add.connector.wizard.form</field>
+            <field name="model">ecom.add.connector.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Ajouter au connecteur">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="product_count" invisible="1"/>
+                                <span invisible="product_count &lt;= 1">Ajouter <field name="product_count" class="oe_inline"/> produits au connecteur</span>
+                <span invisible="product_count &gt; 1">Ajouter le produit au connecteur</span>
+                            </h1>
+                        </div>
+                        
+                        <group>
+                            <group string="Configuration">
+                                <field name="backend_id" required="1"/>
+                                <field name="mode" widget="radio"/>
+                                <field name="product_tmpl_id" invisible="mode != 'link'" required="mode == 'link'"/>
+                                <field name="publish"/>
+                            </group>
+                            <group string="Produits sélectionnés">
+                                <field name="product_ids" nolabel="1" readonly="1">
+                                    <tree>
+                                        <field name="title"/>
+                                        <field name="marketplace"/>
+                                        <field name="price"/>
+                                        <field name="brand"/>
+                                        <field name="sync_state"/>
+                                    </tree>
+                                </field>
+                            </group>
+                        </group>
+                        
+                        <notebook invisible="mode != 'create'">
+                            <page string="Informations produit">
+                                <group>
+                                    <group string="Informations de base">
+                                        <field name="name" required="1"/>
+                                        <field name="list_price" required="1"/>
+                                        <field name="compare_at_price"/>
+                                        <field name="currency_id"/>
+                                    </group>
+                                    <group string="Références">
+                                        <field name="default_code"/>
+                                        <field name="barcode"/>
+                                        <field name="categ_id"/>
+                                        <field name="brand_name"/>
+                                    </group>
+                                </group>
+                                <group>
+                                    <group string="Publication">
+                                        <field name="website_published"/>
+                                        <field name="tags" placeholder="tag1, tag2, tag3"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <footer>
+                        <button name="action_confirm" string="Confirmer" type="object" class="btn-primary"/>
+                        <button string="Annuler" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Wizard Action -->
+        <record id="action_ecom_add_connector_wizard" model="ir.actions.act_window">
+            <field name="name">Ajouter au connecteur</field>
+            <field name="res_model">ecom.add.connector.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="binding_model_id" ref="model_ecom_market_product"/>
+            <field name="binding_view_types">list,form</field>
+        </record>
+    </data>
+</odoo>

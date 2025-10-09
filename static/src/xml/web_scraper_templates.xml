@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- Main Web Scraper Widget Template -->
+    <t t-name="WebScraperWidget">
+        <div class="o_web_scraper_widget">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="card">
+                            <div class="card-header">
+                                <h4 class="card-title">
+                                    <i class="fa fa-globe"/> Web Scraper Control Panel
+                                </h4>
+                            </div>
+                            <div class="card-body">
+                                <!-- URL Input Section -->
+                                <div class="form-group row">
+                                    <label class="col-sm-2 col-form-label">URL:</label>
+                                    <div class="col-sm-8">
+                                        <input type="url" name="url" class="form-control" placeholder="https://example.com/products"/>
+                                    </div>
+                                    <div class="col-sm-2">
+                                        <button type="button" class="btn btn-info btn-validate-url" disabled="disabled">
+                                            <i class="fa fa-check"/> Validate
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Control Buttons -->
+                                <div class="form-group row">
+                                    <div class="col-sm-12">
+                                        <button type="button" class="btn btn-primary btn-start-scraping">
+                                            <i class="fa fa-play"/> Start Scraping
+                                        </button>
+                                        <button type="button" class="btn btn-secondary btn-refresh-status ml-2">
+                                            <i class="fa fa-refresh"/> Refresh Status
+                                        </button>
+                                        <button type="button" class="btn btn-warning btn-reset-scraper ml-2">
+                                            <i class="fa fa-undo"/> Reset
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Status Section -->
+                                <div class="form-group row">
+                                    <label class="col-sm-2 col-form-label">Status:</label>
+                                    <div class="col-sm-10">
+                                        <span class="badge badge-secondary scraper-status">Draft</span>
+                                    </div>
+                                </div>
+
+                                <!-- Progress Bar -->
+                                <div class="scraper-progress" style="display: none;">
+                                    <div class="progress mb-3">
+                                        <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                                             role="progressbar" style="width: 0%">0%</div>
+                                    </div>
+                                </div>
+
+                                <!-- Error Message -->
+                                <div class="error-message alert alert-danger" style="display: none;"></div>
+
+                                <!-- Timestamps -->
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        <small class="text-muted">
+                                            Started: <span class="started-at">-</span>
+                                        </small>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <small class="text-muted">
+                                            Completed: <span class="completed-at">-</span>
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <!-- Results Panel -->
+                        <div class="card scraper-results" style="display: none;">
+                            <div class="card-header">
+                                <h5 class="card-title">
+                                    <i class="fa fa-bar-chart"/> Scraping Results
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-12">
+                                        <div class="stat-box text-center mb-3">
+                                            <h3 class="text-primary products-count">0</h3>
+                                            <p class="text-muted">Products Found</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="row">
+                                    <div class="col-12">
+                                        <p><strong>Classification:</strong> <span class="classification">-</span></p>
+                                        <p><strong>Confidence:</strong> <span class="confidence-score">-</span></p>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-12">
+                                        <button type="button" class="btn btn-success btn-view-products btn-block mb-2" style="display: none;">
+                                            <i class="fa fa-eye"/> View Products
+                                        </button>
+                                        <button type="button" class="btn btn-info btn-bulk-create btn-block" style="display: none;">
+                                            <i class="fa fa-plus"/> Create All Products
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Configuration Panel -->
+                        <div class="card mt-3">
+                            <div class="card-header">
+                                <h5 class="card-title">
+                                    <i class="fa fa-cog"/> Configuration
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="use_app4_scraper" checked="checked"/>
+                                    <label class="form-check-label">Use Advanced Scraper (app4.py)</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="respect_robots_txt" checked="checked"/>
+                                    <label class="form-check-label">Respect robots.txt</label>
+                                </div>
+                                <div class="form-group mt-3">
+                                    <label>Retry Attempts:</label>
+                                    <input type="number" name="retry_attempts" class="form-control" value="3" min="1" max="10"/>
+                                </div>
+                                <div class="form-group">
+                                    <label>Delay (seconds):</label>
+                                    <input type="number" name="delay_seconds" class="form-control" value="1" min="0" max="10" step="0.1"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <!-- Scraped Products Dialog Template -->
+    <t t-name="ScrapedProductsDialog">
+        <div class="o_scraped_products_dialog">
+            <div class="table-responsive">
+                <table class="table table-striped table-hover">
+                    <thead class="thead-dark">
+                        <tr>
+                            <th>Image</th>
+                            <th>Name</th>
+                            <th>Price</th>
+                            <th>Brand</th>
+                            <th>Rating</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="products" t-as="product">
+                            <tr>
+                                <td>
+                                    <t t-if="product.image_url">
+                                        <img t-att-src="product.image_url" class="img-thumbnail" style="width: 50px; height: 50px; object-fit: cover;"/>
+                                    </t>
+                                    <t t-else="">
+                                        <div class="bg-light d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                            <i class="fa fa-image text-muted"/>
+                                        </div>
+                                    </t>
+                                </td>
+                                <td>
+                                    <strong t-esc="product.name"/>
+                                    <t t-if="product.sku">
+                                        <br/><small class="text-muted">SKU: <t t-esc="product.sku"/></small>
+                                    </t>
+                                </td>
+                                <td>
+                                    <t t-if="product.price">
+                                        <span class="text-success">
+                                            <t t-esc="product.price"/>
+                                            <t t-if="product.currency"> <t t-esc="product.currency"/></t>
+                                        </span>
+                                    </t>
+                                    <t t-else="">
+                                        <span class="text-muted">N/A</span>
+                                    </t>
+                                </td>
+                                <td>
+                                    <t t-if="product.brand">
+                                        <span t-esc="product.brand"/>
+                                    </t>
+                                    <t t-else="">
+                                        <span class="text-muted">-</span>
+                                    </t>
+                                </td>
+                                <td>
+                                    <t t-if="product.rating">
+                                        <span class="text-warning">
+                                            <i class="fa fa-star"/> <t t-esc="product.rating"/>
+                                        </span>
+                                    </t>
+                                    <t t-else="">
+                                        <span class="text-muted">-</span>
+                                    </t>
+                                </td>
+                                <td>
+                                    <t t-if="!product.odoo_product_id">
+                                        <button type="button" class="btn btn-sm btn-primary btn-create-single" t-att-data-product-id="product.id">
+                                            <i class="fa fa-plus"/> Create
+                                        </button>
+                                    </t>
+                                    <t t-else="">
+                                        <button type="button" class="btn btn-sm btn-success" disabled="disabled">
+                                            <i class="fa fa-check"/> Created
+                                        </button>
+                                    </t>
+                                    <t t-if="product.url">
+                                        <a t-att-href="product.url" target="_blank" class="btn btn-sm btn-outline-info ml-1">
+                                            <i class="fa fa-external-link"/>
+                                        </a>
+                                    </t>
+                                </td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+            </div>
+            <t t-if="!products or products.length === 0">
+                <div class="text-center py-4">
+                    <i class="fa fa-inbox fa-3x text-muted mb-3"/>
+                    <h5 class="text-muted">No products found</h5>
+                    <p class="text-muted">Try scraping a different URL or check the scraper configuration.</p>
+                </div>
+            </t>
+        </div>
+    </t>
+
+    <!-- Product Card Template -->
+    <t t-name="ScrapedProductCard">
+        <div class="card product-card mb-3">
+            <div class="row no-gutters">
+                <div class="col-md-3">
+                    <t t-if="product.image_url">
+                        <img t-att-src="product.image_url" class="card-img" style="height: 150px; object-fit: cover;"/>
+                    </t>
+                    <t t-else="">
+                        <div class="card-img bg-light d-flex align-items-center justify-content-center" style="height: 150px;">
+                            <i class="fa fa-image fa-3x text-muted"/>
+                        </div>
+                    </t>
+                </div>
+                <div class="col-md-9">
+                    <div class="card-body">
+                        <h5 class="card-title" t-esc="product.name"/>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <t t-if="product.price">
+                                    <p class="card-text">
+                                        <strong class="text-success">
+                                            <t t-esc="product.price"/>
+                                            <t t-if="product.currency"> <t t-esc="product.currency"/></t>
+                                        </strong>
+                                    </p>
+                                </t>
+                                <t t-if="product.brand">
+                                    <p class="card-text"><small class="text-muted">Brand: <t t-esc="product.brand"/></small></p>
+                                </t>
+                            </div>
+                            <div class="col-sm-6">
+                                <t t-if="product.rating">
+                                    <p class="card-text">
+                                        <span class="text-warning">
+                                            <i class="fa fa-star"/> <t t-esc="product.rating"/>
+                                        </span>
+                                    </p>
+                                </t>
+                                <t t-if="product.availability">
+                                    <p class="card-text"><small class="text-muted">Status: <t t-esc="product.availability"/></small></p>
+                                </t>
+                            </div>
+                        </div>
+                        <div class="btn-group" role="group">
+                            <t t-if="!product.odoo_product_id">
+                                <button type="button" class="btn btn-primary btn-create-product" t-att-data-product-id="product.id">
+                                    <i class="fa fa-plus"/> Create Product
+                                </button>
+                            </t>
+                            <t t-else="">
+                                <button type="button" class="btn btn-success" disabled="disabled">
+                                    <i class="fa fa-check"/> Product Created
+                                </button>
+                            </t>
+                            <t t-if="product.url">
+                                <a t-att-href="product.url" target="_blank" class="btn btn-outline-info">
+                                    <i class="fa fa-external-link"/> View Original
+                                </a>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>

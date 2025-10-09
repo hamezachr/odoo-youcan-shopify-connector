@@ -1,0 +1,27 @@
+<odoo>
+    <!-- ROOT (already there) -->
+    <menuitem id="menu_ecom_root" name="E-commerce" sequence="80"/>
+
+    <!-- Existing menus -->
+    <menuitem id="menu_ecom_dashboard" parent="menu_ecom_root"
+              name="Tableau de bord" action="action_ecom_dashboard" sequence="5"/>
+    <menuitem id="menu_ecom_connectors" parent="menu_ecom_root"
+              name="Connecteurs" action="action_ecom_connector" sequence="10"/>
+    <!-- Place AI here so it shows between Connecteurs (10) and Produits (20) -->
+    <menuitem id="menu_ecom_ai_chatbot" parent="menu_ecom_root"
+              name="Assistant IA" action="action_ai_chatbot" sequence="15"/>
+
+    <menuitem id="menu_ecom_products" parent="menu_ecom_root"
+              name="Produits" action="action_ecom_product" sequence="20"/>
+    <menuitem id="menu_ecom_orders" parent="menu_ecom_root"
+              name="Commandes" action="action_ecom_order" sequence="30"/>
+    <menuitem id="menu_ecom_logs" parent="menu_ecom_root"
+              name="Journaux" action="action_ecom_sync_log" sequence="40"/>
+    <!-- <menuitem id="menu_ecom_analytics" parent="menu_ecom_root"
+              name="Graphiques Analytics" action="action_ecom_graph_view" sequence="35"/> -->
+
+    <!-- Optional: a submenu to open the popup "New Chat" -->
+    <menuitem id="menu_ecom_ai_chat_new" parent="menu_ecom_ai_chatbot"
+              name="Nouveau chat" action="action_ai_chat_message" sequence="16"/>
+   
+</odoo>

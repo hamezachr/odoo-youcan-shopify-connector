@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ecommerce_connector.TrainingProductCards" owl="1">
+        <div class="training_product_cards_widget">
+            <div t-if="state.error" class="alert alert-warning">
+                <t t-esc="state.error"/>
+            </div>
+            <div t-elif="state.products.length === 0" class="alert alert-info">
+                No products found in training data
+            </div>
+            <div t-else="" class="training-products-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; padding: 20px;">
+                <div t-foreach="state.products" t-as="product" t-key="product_index" class="product-card" style="background: white; border: 1px solid #e0e0e0; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); height: 100%; display: flex; flex-direction: column;">
+                    <div class="product-image" style="text-align: center; margin-bottom: 15px;">
+                        <img t-att-src="product.image_url || ''" t-att-alt="product.title || ''" style="max-width: 100%; max-height: 200px; object-fit: contain; border-radius: 8px;"/>
+                    </div>
+                    <div class="product-info" style="flex-grow: 1; display: flex; flex-direction: column;">
+                        <h5 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 10px; color: #333; line-height: 1.4;">
+                            <t t-esc="product.title || 'No Title'"/>
+                        </h5>
+                        <p t-if="product.brand" style="color: #666; font-size: 0.9rem; margin-bottom: 8px;">
+                            <strong>Brand:</strong> <t t-esc="product.brand"/>
+                        </p>
+                        <div t-if="product.rating" style="margin-bottom: 10px;">
+                            <span style="color: #ffa500; font-size: 1.1rem;" t-esc="generateStars(product.rating)"/>
+                            <span style="color: #666; font-size: 0.9rem; margin-left: 8px;"><t t-esc="product.rating"/>/5</span>
+                            <span t-if="product.reviews_count" style="color: #666; font-size: 0.8rem; margin-left: 5px;">(<t t-esc="product.reviews_count"/> reviews)</span>
+                        </div>
+                        <div style="font-size: 1.3rem; font-weight: 700; color: #e74c3c; margin-bottom: 10px;">
+                            <t t-if="product.price">$<t t-esc="product.price.toFixed ? product.price.toFixed(2) : product.price"/></t>
+                            <t t-else="">Price not available</t>
+                        </div>
+                        <div t-if="product.availability" style="font-size: 0.9rem; color: #27ae60; margin-bottom: 15px; font-weight: 500;">
+                            <t t-esc="product.availability"/>
+                        </div>
+                        <p t-if="product.description" style="color: #666; font-size: 0.9rem; margin-bottom: 15px; line-height: 1.4;">
+                            <t t-esc="product.description"/>
+                        </p>
+                        <div style="margin-top: auto;">
+                            <a t-if="product.url and product.url !== '#'" t-att-href="product.url" target="_blank" style="background: linear-gradient(135deg, #6f42c1, #9c27b0); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; width: 100%; text-decoration: none; display: block; text-align: center;">
+                                View Product
+                            </a>
+                            <button t-else="" style="background: linear-gradient(135deg, #6f42c1, #9c27b0); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; width: 100%;">
+                                View Product
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

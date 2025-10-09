@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- Connecteur YouCan de démonstration -->
+        <record id="demo_youcan_connector" model="ecom.connector">
+            <field name="name">YouCan Demo</field>
+            <field name="platform">youcan</field>
+            <field name="client_id">demo_client_id</field>
+            <field name="client_secret">demo_client_secret</field>
+        </record>
+        
+        <!-- Connecteur Shopify de démonstration -->
+        <record id="demo_shopify_connector" model="ecom.connector">
+            <field name="name">Shopify Demo</field>
+            <field name="platform">shopify</field>
+            <field name="shop_domain">demo-shop.myshopify.com</field>
+            <field name="api_key">demo_api_key</field>
+            <field name="api_secret">demo_api_secret</field>
+        </record>
+        
+    </data>
+</odoo>

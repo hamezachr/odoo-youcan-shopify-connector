@@ -1,0 +1,910 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Web Scraper Form View -->
+    <record id="view_ecom_web_scraper_form" model="ir.ui.view">
+        <field name="name">ecom.web.scraper.form</field>
+        <field name="model">ecom.web.scraper</field>
+        <field name="arch" type="xml">
+            <form string="Web Scraper" class="o_form_view_fullscreen">
+                <header>
+                    <div class="scraper-header-actions d-flex justify-content-center align-items-center py-4" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%, #f093fb 200%); border-radius: 20px; margin-bottom: 30px; box-shadow: 0 8px 32px rgba(102, 126, 234, 0.3); position: relative; overflow: hidden;">
+                        <!-- Animated background particles -->
+                        <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%222%22 fill=%22rgba(255,255,255,0.1)%22%3E%3Canimate attributeName=%22r%22 values=%222;4;2%22 dur=%223s%22 repeatCount=%22indefinite%22/%3E%3C/circle%3E%3Ccircle cx=%2280%22 cy=%2230%22 r=%221.5%22 fill=%22rgba(255,255,255,0.15)%22%3E%3Canimate attributeName=%22r%22 values=%221.5;3;1.5%22 dur=%224s%22 repeatCount=%22indefinite%22/%3E%3C/circle%3E%3Ccircle cx=%2260%22 cy=%2270%22 r=%222.5%22 fill=%22rgba(255,255,255,0.1)%22%3E%3Canimate attributeName=%22r%22 values=%222.5;5;2.5%22 dur=%225s%22 repeatCount=%22indefinite%22/%3E%3C/circle%3E%3C/svg%3E'); opacity: 0.3;"></div>
+                        
+                        <div class="btn-group" role="group" style="gap: 20px; z-index: 2; position: relative;">
+                            <button name="action_start_scraping" type="object" string="Start Scraping" 
+                                    class="btn btn-light btn-lg shadow-lg premium-btn" 
+                                    style="border-radius: 30px; padding: 15px 30px; font-weight: 700; margin-right: 15px; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); border: none; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); color: #667eea;"
+                                    icon="fa-play" invisible="state != 'draft'">
+                                 Start Scraping
+                            </button>
+                            <button name="action_reset_to_draft" type="object" string="Reset to Draft" 
+                                    class="btn btn-light btn-lg shadow-lg premium-btn" 
+                                    style="border-radius: 30px; padding: 15px 30px; font-weight: 700; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); border: none; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); color: #667eea;"
+                                    icon="fa-refresh" invisible="state == 'draft'">
+                                 Reset to Draft
+                            </button>
+                        </div>
+                    </div>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,scraping,done"/>
+                </header>
+                <sheet class="o_form_sheet_fullwidth" style="max-width: none; width: 100%; margin: 0; padding: 20px;">
+                    <!-- Enhanced Title Section -->
+                    <div class="oe_title scraper-title-section" style="text-align: center; margin-bottom: 40px; position: relative;">
+                        <div class="title-container" style="background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%); padding: 40px; border-radius: 25px; backdrop-filter: blur(10px); border: 1px solid rgba(102, 126, 234, 0.1);">
+                            <h1 class="scraper-main-title" style="font-size: 3rem; font-weight: 800; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 15px; text-shadow: 0 4px 8px rgba(102, 126, 234, 0.2);">
+                                <i class="fa fa-spider" style="margin-right: 20px; color: #667eea; text-shadow: 0 2px 4px rgba(102, 126, 234, 0.3);"/>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                            <p class="scraper-subtitle" style="font-size: 1.2rem; color: #6c757d; font-weight: 500; margin: 0; letter-spacing: 0.5px;">Advanced Web Scraping &amp; Product Discovery</p>
+                            <div style="width: 100px; height: 4px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); margin: 20px auto; border-radius: 2px;"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Enhanced Button Box -->
+                    <div class="oe_button_box" name="button_box" style="margin-bottom: 30px;">
+                        <button name="action_view_scraped_products" type="object" class="oe_stat_button premium-stat-button" 
+                                style="background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%); border: 2px solid rgba(102, 126, 234, 0.2); border-radius: 20px; padding: 20px; transition: all 0.3s ease; box-shadow: 0 8px 25px rgba(102, 126, 234, 0.15);" 
+                                icon="fa-shopping-cart">
+                            <div class="o_field_widget o_stat_info" style="text-align: center;">
+                                <span class="o_stat_value" style="font-size: 2rem; font-weight: 800; color: #667eea; display: block;">
+                                    <field name="scraped_products_count" widget="statinfo" string="Products"/>
+                                </span>
+                                <span class="o_stat_text" style="color: #6c757d; font-weight: 600; font-size: 0.9rem;">Scraped Products</span>
+                            </div>
+                        </button>
+                    </div>
+                    
+                    <!-- Enhanced Configuration Section -->
+                    <div class="scraper-config-wrapper" style="margin-bottom: 40px;">
+                        <div class="row" style="margin: 0;">
+                            <div class="col-md-6" style="padding: 0 15px; margin-bottom: 30px;">
+                                <div class="card config-card" style="border: none; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(248,249,250,0.9) 100%); backdrop-filter: blur(10px);">
+                                    <div class="card-header" style="background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%); border-bottom: 2px solid rgba(102, 126, 234, 0.1); border-radius: 20px 20px 0 0; padding: 25px;">
+                                        <h5 style="margin: 0; font-size: 1.4rem; font-weight: 700; color: #495057;"><i class="fa fa-cog text-primary me-3" style="font-size: 1.2rem;"/> Scraper Configuration</h5>
+                                        <p style="margin: 8px 0 0 0; color: #6c757d; font-size: 0.95rem;">Configure your web scraping parameters</p>
+                                    </div>
+                                    <div class="card-body" style="padding: 25px;">
+                                        <group name="main_info">
+                                            <field name="url" widget="url" placeholder="https://example.com/product-page" style="margin-bottom: 15px;"/>
+                                            <field name="scraper_type" style="margin-bottom: 15px;"/>
+                                            <field name="classification" readonly="1" invisible="not classification" style="margin-bottom: 15px;"/>
+                                            <field name="confidence_score" readonly="1" invisible="confidence_score == 0.0"/>
+                                        </group>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6" style="padding: 0 15px; margin-bottom: 30px;">
+                                <div class="card settings-card" style="border: none; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(248,249,250,0.9) 100%); backdrop-filter: blur(10px);">
+                                    <div class="card-header" style="background: linear-gradient(135deg, rgba(23, 162, 184, 0.1) 0%, rgba(40, 167, 69, 0.1) 100%); border-bottom: 2px solid rgba(23, 162, 184, 0.1); border-radius: 20px 20px 0 0; padding: 25px;">
+                                        <h5 style="margin: 0; font-size: 1.4rem; font-weight: 700; color: #495057;"><i class="fa fa-sliders text-info me-3" style="font-size: 1.2rem;"/> Advanced Settings</h5>
+                                        <p style="margin: 8px 0 0 0; color: #6c757d; font-size: 0.95rem;">Fine-tune scraping behavior and performance</p>
+                                    </div>
+                                    <div class="card-body" style="padding: 25px;">
+                                        <group name="config">
+                                            <field name="respect_robots" style="margin-bottom: 15px;"/>
+                                            <field name="max_retries" style="margin-bottom: 15px;"/>
+                                            <field name="delay_between_requests"/>
+                                        </group>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Enhanced Timing Information -->
+                    <div class="scraper-timing-wrapper" invisible="state == 'draft'" style="margin-bottom: 40px;">
+                        <div class="card timing-card" style="border: none; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(248,249,250,0.9) 100%); backdrop-filter: blur(10px);">
+                            <div class="card-header" style="background: linear-gradient(135deg, rgba(255, 193, 7, 0.1) 0%, rgba(253, 126, 20, 0.1) 100%); border-bottom: 2px solid rgba(255, 193, 7, 0.1); border-radius: 20px 20px 0 0; padding: 25px;">
+                                <h5 style="margin: 0; font-size: 1.4rem; font-weight: 700; color: #495057;"><i class="fa fa-clock text-warning me-3" style="font-size: 1.2rem;"/> Scraping Performance</h5>
+                                <p style="margin: 8px 0 0 0; color: #6c757d; font-size: 0.95rem;">Timing and performance metrics</p>
+                            </div>
+                            <div class="card-body" style="padding: 25px;">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <group>
+                                            <field name="scraping_started_at" readonly="1" style="margin-bottom: 15px;"/>
+                                            <field name="scraping_completed_at" readonly="1"/>
+                                        </group>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <group>
+                                            <field name="duration" readonly="1" widget="float_time" style="margin-bottom: 15px;"/>
+                                            <field name="scraped_products_count" readonly="1"/>
+                                        </group>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Enhanced Notebook Section -->
+                    <div class="scraper-notebook-wrapper" style="margin-top: 40px;">
+                        <notebook class="premium-notebook" style="border: none; background: transparent;">
+                            <page string="Scraped Products" name="products" class="premium-page">
+                                <div class="products-section" style="background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(248,249,250,0.9) 100%); border-radius: 20px; padding: 25px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); backdrop-filter: blur(10px);">
+                                    <div class="section-header" style="margin-bottom: 25px; text-align: center;">
+                                        <h4 style="font-size: 1.5rem; font-weight: 700; color: #495057; margin-bottom: 10px;">
+                                            <i class="fa fa-shopping-cart text-primary me-2"/> Scraped Products
+                                        </h4>
+                                        <p style="color: #6c757d; font-size: 0.95rem; margin: 0;">Manage and process discovered products</p>
+                                    </div>
+                                    <field name="scraped_product_ids" nolabel="1">
+                                        <tree string="Scraped Products" editable="bottom" class="premium-tree" 
+                                              decoration-success="processed==True" decoration-info="processed==False"
+                                              style="border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.08);">
+                                            <field name="image" widget="image" string="🖼️ Image" 
+                                                   style="max-width: 80px; max-height: 80px;"/>
+                                            <field name="image_url" widget="url" string="🔗 Image URL" 
+                                                   style="max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"/>
+                                            <field name="name" string="📦 Product Name" style="font-weight: 600;"/>
+                                            <field name="price" widget="monetary" string="💰 Price" style="font-weight: 700; color: #28a745;"/>
+                                            <field name="currency" string="💱 Currency"/>
+                                            <field name="brand" string="🏷️ Brand" style="color: #6c757d;"/>
+                                            <field name="rating" widget="float" digits="[16,1]" string="⭐ Rating" style="color: #ffc107;"/>
+                                            <field name="processed" widget="boolean_toggle" string="✅ Processed"/>
+                                            <field name="product_template_id" string="🔗 Linked Product"/>
+                                            <button name="action_create_product" type="object" string="➕ Create Product" 
+                                                    class="btn btn-sm btn-success" style="border-radius: 10px; font-weight: 600;"
+                                                    icon="fa-plus" invisible="processed"/>
+                                            <button name="action_view_product" type="object" string="👁️ View Product" 
+                                                    class="btn btn-sm btn-info" style="border-radius: 10px; font-weight: 600;"
+                                                    icon="fa-external-link" invisible="not product_template_id"/>
+                                            <button name="action_scrape_detailed_product" type="object" string="🔍 Detailed Scrape" 
+                                                    class="btn btn-sm btn-warning" style="border-radius: 10px; font-weight: 600;"
+                                                    icon="fa-search-plus" title="Scrape detailed product information, images, and reviews"/>
+                                            <button name="action_publish_to_connector" type="object" string="📤 Publish" 
+                                                    class="btn btn-sm btn-primary" style="border-radius: 10px; font-weight: 600;"
+                                                    icon="fa-upload" invisible="not processed" title="Publish to YouCan or Shopify connector"/>
+                                        </tree>
+                                    </field>
+                                </div>
+                            </page>
+                            
+                            <page string="Training JSON" name="training_json" class="premium-page">
+                                <div class="training-json-section" style="background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%); border: 2px solid #28a745; border-radius: 20px; padding: 30px; box-shadow: 0 15px 50px rgba(0,0,0,0.15); margin: 20px;">
+                                    <div class="section-header" style="margin-bottom: 30px; text-align: center; background: linear-gradient(135deg, #28a745, #20c997); color: white; padding: 20px; border-radius: 15px; box-shadow: 0 8px 25px rgba(40,167,69,0.3);">
+                                        <h4 style="font-size: 1.8rem; font-weight: 800; margin-bottom: 12px; text-shadow: 0 2px 4px rgba(0,0,0,0.2);">
+                                            <i class="fa fa-graduation-cap me-3" style="font-size: 1.5rem;"/> Training JSON Output
+                                        </h4>
+                                        <p style="font-size: 1.1rem; margin: 0; opacity: 0.9; font-weight: 500;">Standardized JSON structure for training purposes</p>
+                                    </div>
+                                    
+                                        <group>
+                                            <field name="training_json_output" widget="ace" options="{'mode': 'json', 'theme': 'github', 'height': 850, 'fontSize': 14}" nolabel="1" 
+                                                   style="border-radius: 12px; min-height: 400px; width: 100%;"/>
+                                        </group>
+                                    
+                                    <div style="margin-top: 20px; text-align: center; padding: 15px; background: linear-gradient(135deg, #d4edda, #c3e6cb); border-radius: 12px; border-left: 4px solid #28a745;">
+                                        <p style="margin: 0; color: #155724; font-weight: 600; font-size: 0.95rem;">
+                                            <i class="fa fa-info-circle me-2"/> This standardized JSON structure is used for training AI models with consistent data format
+                                        </p>
+                                    </div>
+                                </div>
+                            </page>
+                            
+                            <!-- SAFE: replace the entire "Training JSON Products" page with this -->
+                            <page string="Training JSON Products" name="training_json_products" class="premium-page">
+                                <div class="training-products-section" style="background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%); border: 2px solid #6f42c1; border-radius: 20px; padding: 30px; box-shadow: 0 15px 50px rgba(0,0,0,0.15); margin: 20px;">
+                                    <div class="section-header" style="margin-bottom: 30px; text-align: center; background: linear-gradient(135deg, #6f42c1, #9c27b0); color: white; padding: 20px; border-radius: 15px; box-shadow: 0 8px 25px rgba(111,66,193,0.3);">
+                                        <h4 style="font-size: 1.8rem; font-weight: 800; margin-bottom: 12px;">
+                                            <i class="fa fa-th-large me-3" style="font-size: 1.5rem;"/> Training JSON Products
+                                        </h4>
+                                        <p style="font-size: 1.1rem; margin: 0; opacity: 0.9; font-weight: 500;">Interactive product cards from training JSON data</p>
+                                    </div>
+
+                                    <!-- Product Cards Display -->
+                                    <group>
+                                        <!-- Training JSON Products Cards -->
+                                        <div style="border-radius: 12px; min-height: 400px; width: 100%; padding: 20px; background: #ffffff; border: 1px solid #dee2e6;">
+                                            <field name="training_json_output" widget="training_product_cards" nolabel="1" style="width: 100%; min-height: 350px;"/>
+                                        </div>
+                                    </group>
+
+                                    <div style="margin-top: 20px; text-align: center; padding: 15px; background: linear-gradient(135deg, #e8d5ff, #d1c4e9); border-radius: 12px; border-left: 4px solid #6f42c1;">
+                                        <p style="margin: 0; color: #4a148c; font-weight: 600; font-size: 0.95rem;">
+                                            <i class="fa fa-info-circle me-2"/> Products are displayed as interactive cards with hover effects and clickable actions
+                                        </p>
+                                    </div>
+                                </div>
+                            </page>
+
+                            
+                            <page string="Raw Data" name="raw_data" invisible="not scraped_data" class="premium-page">
+                                <div class="raw-data-section" style="background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%); border: 2px solid #e9ecef; border-radius: 20px; padding: 30px; box-shadow: 0 15px 50px rgba(0,0,0,0.15); margin: 20px;">
+                                    <div class="section-header" style="margin-bottom: 30px; text-align: center; background: linear-gradient(135deg, #007bff, #0056b3); color: white; padding: 20px; border-radius: 15px; box-shadow: 0 8px 25px rgba(0,123,255,0.3);">
+                                        <h4 style="font-size: 1.8rem; font-weight: 800; margin-bottom: 12px; text-shadow: 0 2px 4px rgba(0,0,0,0.2);">
+                                            <i class="fa fa-code me-3" style="font-size: 1.5rem;"/> Raw Scraped Data
+                                        </h4>
+                                        <p style="font-size: 1.1rem; margin: 0; opacity: 0.9; font-weight: 500;">JSON data extracted from the website</p>
+                                    </div>
+                                    <div style="background: #ffffff; border: 3px solid #007bff; border-radius: 18px; padding: 15px; box-shadow: inset 0 2px 8px rgba(0,0,0,0.05), 0 8px 30px rgba(0,123,255,0.1);">
+                                        <group>
+                                            <field name="scraped_data" widget="ace" options="{'mode': 'json', 'theme': 'github', 'height': 850, 'fontSize': 14}" nolabel="1" 
+                                                   style="border-radius: 12px; border: 2px solid #dee2e6; min-height: 850px; width: 100%; font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;"/>
+                                        </group>
+                                    </div>
+                                    <div style="margin-top: 20px; text-align: center; padding: 15px; background: linear-gradient(135deg, #e3f2fd, #bbdefb); border-radius: 12px; border-left: 4px solid #2196f3;">
+                                        <p style="margin: 0; color: #1976d2; font-weight: 600; font-size: 0.95rem;">
+                                            <i class="fa fa-info-circle me-2"/> This data represents the raw JSON extracted from the scraped website
+                                        </p>
+                                    </div>
+                                </div>
+                            </page>
+                            
+                            <page string="Error Details" name="error" invisible="not error_message" class="premium-page">
+                                <div class="error-section" style="background: linear-gradient(135deg, rgba(220, 53, 69, 0.05) 0%, rgba(255, 193, 7, 0.05) 100%); border-radius: 20px; padding: 25px; box-shadow: 0 10px 40px rgba(220, 53, 69, 0.1); backdrop-filter: blur(10px); border: 2px solid rgba(220, 53, 69, 0.1);">
+                                    <div class="section-header" style="margin-bottom: 25px; text-align: center;">
+                                        <h4 style="font-size: 1.5rem; font-weight: 700; color: #dc3545; margin-bottom: 10px;">
+                                            <i class="fa fa-exclamation-triangle text-danger me-2"/> Error Details
+                                        </h4>
+                                        <p style="color: #6c757d; font-size: 0.95rem; margin: 0;">Detailed information about scraping errors</p>
+                                    </div>
+                                    <group>
+                                        <field name="error_message" nolabel="1" widget="text" 
+                                               style="background: rgba(255,255,255,0.8); border-radius: 15px; padding: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); border: 2px solid rgba(220, 53, 69, 0.2);"/>
+                                    </group>
+                                </div>
+                            </page>
+                        </notebook>
+                    </div>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Web Scraper Tree View -->
+    <record id="view_ecom_web_scraper_tree" model="ir.ui.view">
+        <field name="name">ecom.web.scraper.tree</field>
+        <field name="model">ecom.web.scraper</field>
+        <field name="arch" type="xml">
+            <tree string="Web Scrapers" decoration-info="state=='draft'" decoration-warning="state=='scraping'" 
+                  decoration-success="state=='done'" decoration-danger="state=='error'">
+                <field name="name" string="📊 Scraper Name"/>
+                <field name="url" widget="url" string="🌐 Target URL"/>
+                <field name="scraper_type" string="🔧 Type"/>
+                <field name="classification" string="🏷️ Category"/>
+                <field name="scraped_products_count" string="📦 Products"/>
+                <field name="duration" widget="float_time" string="⏱️ Duration"/>
+                <field name="state" widget="badge" string="📊 Status" 
+                       decoration-info="state=='draft'" decoration-warning="state=='scraping'" 
+                       decoration-success="state=='done'" decoration-danger="state=='error'"/>
+                <field name="create_date" string="📅 Created"/>
+                <button name="action_start_scraping" type="object" string="▶️ Start" icon="fa-play" 
+                        invisible="state != 'draft'"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Web Scraper Kanban View -->
+    <record id="view_ecom_web_scraper_kanban" model="ir.ui.view">
+        <field name="name">ecom.web.scraper.kanban</field>
+        <field name="model">ecom.web.scraper</field>
+        <field name="arch" type="xml">
+            <kanban string="Web Scrapers" default_group_by="state" class="o_kanban_small_column">
+                <field name="name"/>
+                <field name="url"/>
+                <field name="state"/>
+                <field name="scraped_products_count"/>
+                <field name="classification"/>
+                <field name="confidence_score"/>
+                <field name="duration"/>
+                <field name="create_date"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_card oe_kanban_global_click" style="margin: 8px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); border: 1px solid #e0e0e0; overflow: hidden; min-height: 200px; max-width: 280px;">
+                            <!-- Header Section -->
+                            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 12px; position: relative;">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <div style="flex: 1; min-width: 0;">
+                                        <strong style="font-size: 14px; font-weight: 600; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                                            🕷️ <field name="name"/>
+                                        </strong>
+                                    </div>
+                                    <div style="margin-left: 8px;">
+                                        <span style="background: rgba(255,255,255,0.2); padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 500;">
+                                            <t t-if="record.state.raw_value == 'draft'">📝 Draft</t>
+                                            <t t-if="record.state.raw_value == 'scraping'">⚡ Scraping</t>
+                                            <t t-if="record.state.raw_value == 'done'">✅ Done</t>
+                                            <t t-if="record.state.raw_value == 'error'">❌ Error</t>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Content Section -->
+                            <div style="padding: 12px; background: white; flex: 1;">
+                                <!-- URL Section -->
+                                <div style="margin-bottom: 8px; padding: 6px; background: #f8f9fa; border-radius: 6px; border-left: 3px solid #667eea;">
+                                    <div style="font-size: 11px; color: #6c757d; margin-bottom: 2px;">🌐 URL</div>
+                                    <div style="font-size: 12px; word-break: break-all; line-height: 1.3; max-height: 32px; overflow: hidden;">
+                                        <field name="url"/>
+                                    </div>
+                                </div>
+                                
+                                <!-- Classification -->
+                                <div style="margin-bottom: 8px;" t-if="record.classification.raw_value">
+                                    <span style="background: #e3f2fd; color: #1976d2; padding: 4px 8px; border-radius: 12px; font-size: 11px; font-weight: 500;">
+                                        🏷️ <t t-esc="record.classification.value"/>
+                                    </span>
+                                </div>
+                                
+                                <!-- Stats Row -->
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 11px;">
+                                    <div t-if="record.scraped_products_count.raw_value > 0" style="color: #28a745; font-weight: 500;">
+                                        🛒 <t t-esc="record.scraped_products_count.value"/> products
+                                    </div>
+                                    <div t-if="record.duration.raw_value > 0" style="color: #6c757d;">
+                                        ⏱️ <t t-esc="Math.round(record.duration.raw_value)"/>s
+                                    </div>
+                                </div>
+                                
+                                <!-- Date -->
+                                <div style="font-size: 11px; color: #6c757d; margin-bottom: 8px;">
+                                    📅 <field name="create_date" widget="date"/>
+                                </div>
+                            </div>
+                            
+                            <!-- Action Buttons -->
+                            <div style="padding: 8px 12px; background: #f8f9fa; border-top: 1px solid #e9ecef; display: flex; gap: 6px;">
+                                <button name="action_start_scraping" type="object" 
+                                        style="flex: 1; padding: 6px 12px; background: linear-gradient(135deg, #28a745, #20c997); color: white; border: none; border-radius: 6px; font-size: 11px; font-weight: 500; cursor: pointer;"
+                                        t-if="record.state.raw_value == 'draft'">
+                                    ▶️ Start
+                                </button>
+                                <button name="action_reset_to_draft" type="object" 
+                                        style="flex: 1; padding: 6px 12px; background: #6c757d; color: white; border: none; border-radius: 6px; font-size: 11px; font-weight: 500; cursor: pointer;"
+                                        t-if="record.state.raw_value != 'draft'">
+                                    🔄 Reset
+                                </button>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Web Scraper Search View -->
+    <record id="view_ecom_web_scraper_search" model="ir.ui.view">
+        <field name="name">ecom.web.scraper.search</field>
+        <field name="model">ecom.web.scraper</field>
+        <field name="arch" type="xml">
+            <search string="Web Scrapers">
+                <field name="name" string="Name"/>
+                <field name="url" string="URL"/>
+                <field name="classification" string="Classification"/>
+                <separator/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="scraping" string="Scraping" domain="[('state', '=', 'scraping')]"/>
+                <filter name="done" string="Completed" domain="[('state', '=', 'done')]"/>
+                <filter name="error" string="Error" domain="[('state', '=', 'error')]"/>
+                <separator/>
+                <filter name="product_pages" string="Product Pages" domain="[('classification', '=', 'product_page')]"/>
+                <filter name="category_pages" string="Category Pages" domain="[('classification', '=', 'ecommerce_category')]"/>
+                <separator/>
+                <filter name="today" string="Today" domain="[('create_date', '>=', datetime.datetime.combine(context_today(), datetime.time(0,0,0)))]"/>
+                <filter name="this_week" string="This Week" domain="[('create_date', '>=', (context_today() - datetime.timedelta(days=7)).strftime('%Y-%m-%d'))]"/>
+                <separator/>
+                <group expand="0" string="Group By">
+                    <filter name="group_by_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_by_type" string="Scraper Type" context="{'group_by': 'scraper_type'}"/>
+                    <filter name="group_by_classification" string="Classification" context="{'group_by': 'classification'}"/>
+                    <filter name="group_by_date" string="Date" context="{'group_by': 'create_date:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Scraped Product Form View -->
+    <record id="view_ecom_scraped_product_form" model="ir.ui.view">
+        <field name="name">ecom.scraped.product.form</field>
+        <field name="model">ecom.scraped.product</field>
+        <field name="arch" type="xml">
+            <form string="Scraped Product">
+                <header style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); position: relative; overflow: hidden; border-radius: 8px; margin-bottom: 20px;">
+                    <!-- Animated Background Particles -->
+                    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1;">
+                        <div style="position: absolute; width: 4px; height: 4px; background: rgba(255,255,255,0.3); border-radius: 50%; top: 20%; left: 10%; animation: float 6s ease-in-out infinite;"></div>
+                        <div style="position: absolute; width: 6px; height: 6px; background: rgba(255,255,255,0.2); border-radius: 50%; top: 60%; left: 80%; animation: float 8s ease-in-out infinite reverse;"></div>
+                        <div style="position: absolute; width: 3px; height: 3px; background: rgba(255,255,255,0.4); border-radius: 50%; top: 40%; left: 60%; animation: float 7s ease-in-out infinite;"></div>
+                    </div>
+                    
+                    <div style="position: relative; z-index: 2; padding: 15px;">
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px;">
+                            <div style="display: flex; align-items: center;">
+                                <i class="fa fa-shopping-bag" style="font-size: 24px; color: white; margin-right: 10px;"></i>
+                                <h2 style="color: white; margin: 0; font-weight: 600; text-shadow: 0 2px 4px rgba(0,0,0,0.3);">Scraped Product</h2>
+                            </div>
+                            <field name="processed" widget="boolean_toggle" style="background: rgba(255,255,255,0.2); border-radius: 20px; padding: 5px 15px;"/>
+                        </div>
+                        
+                        <div style="display: flex; gap: 10px;">
+                            <button name="action_create_product" type="object" string="Create Odoo Product" 
+                                    class="btn btn-success" 
+                                    style="background: linear-gradient(45deg, #28a745, #20c997); border: none; border-radius: 25px; padding: 8px 20px; color: white; font-weight: 500; box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3); transition: all 0.3s ease;"
+                                    invisible="processed"/>
+                            <button name="action_view_product" type="object" string="View Product" 
+                                    class="btn btn-primary"
+                                    style="background: linear-gradient(45deg, #007bff, #6610f2); border: none; border-radius: 25px; padding: 8px 20px; color: white; font-weight: 500; box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3); transition: all 0.3s ease;"
+                                    invisible="not product_template_id"/>
+                            <button name="action_publish_to_connector" type="object" string="📤 Publish to Connector" 
+                                    class="btn btn-warning"
+                                    style="background: linear-gradient(45deg, #ffc107, #fd7e14); border: none; border-radius: 25px; padding: 8px 20px; color: white; font-weight: 500; box-shadow: 0 4px 15px rgba(255, 193, 7, 0.3); transition: all 0.3s ease;"
+                                    invisible="not processed"
+                                    title="Publish to YouCan or Shopify connector"/>
+                        </div>
+                    </div>
+                </header>
+                
+                <sheet style="background: #f8f9fa; padding: 0;">
+                    <!-- Enhanced Button Box -->
+                    <div class="oe_button_box" name="button_box" style="position: absolute; top: 20px; right: 20px; z-index: 10;">
+                        <button name="action_view_product" type="object" class="oe_stat_button" 
+                                style="background: linear-gradient(45deg, #007bff, #6610f2); border: none; border-radius: 12px; color: white; box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3); transition: all 0.3s ease;"
+                                invisible="not product_template_id">
+                            <i class="fa fa-cube" style="font-size: 20px; margin-bottom: 5px;"></i>
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_text" style="color: white; font-weight: 500;">Odoo Product</span>
+                            </div>
+                        </button>
+                    </div>
+                    
+                    <!-- Enhanced Product Header -->
+                    <div style="background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%); padding: 30px; border-radius: 12px; margin-bottom: 25px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border: 1px solid #e9ecef; position: relative;">
+                        <div style="display: flex; align-items: flex-start; gap: 25px;">
+                            <!-- Enhanced Product Image -->
+                            <div style="flex-shrink: 0; position: relative;">
+                                <div style="width: 150px; height: 150px; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.15); border: 3px solid #fff; background: linear-gradient(45deg, #f8f9fa, #e9ecef); display: flex; align-items: center; justify-content: center;">
+                                    <field name="image" widget="image" class="oe_avatar" 
+                                           style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;"/>
+                                </div>
+                                <!-- Image Overlay -->
+                                <div style="position: absolute; top: -5px; right: -5px; background: linear-gradient(45deg, #28a745, #20c997); width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);">
+                                    <i class="fa fa-image" style="color: white; font-size: 12px;"></i>
+                                </div>
+                            </div>
+                            
+                            <!-- Product Information -->
+                            <div style="flex: 1;">
+                                <div class="oe_title" style="margin-bottom: 20px;">
+                                    <h1 style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 700; margin: 0; font-size: 32px; line-height: 1.2;">
+                                        <field name="name" style="border: none; background: transparent; font-size: inherit; font-weight: inherit; width: 100%;"/>
+                                    </h1>
+                                </div>
+                                
+                                <!-- Price and Rating Badges -->
+                                <div style="display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 20px;">
+                                    <div style="background: linear-gradient(45deg, #28a745, #20c997); color: white; padding: 10px 20px; border-radius: 25px; font-weight: 600; box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3); display: flex; align-items: center; gap: 8px;">
+                                        <i class="fa fa-tag" style="font-size: 16px;"></i>
+                                        <field name="price" style="color: inherit; background: transparent; border: none; font-weight: inherit; font-size: 16px;"/>
+                                        <field name="currency" style="color: inherit; background: transparent; border: none; font-weight: inherit; font-size: 16px;"/>
+                                    </div>
+                                    <div style="background: linear-gradient(45deg, #ffc107, #fd7e14); color: white; padding: 10px 20px; border-radius: 25px; font-weight: 600; box-shadow: 0 4px 15px rgba(255, 193, 7, 0.3); display: flex; align-items: center; gap: 8px;">
+                                        <i class="fa fa-star" style="font-size: 16px;"></i>
+                                        <field name="rating" widget="float" digits="[16,1]" style="color: inherit; background: transparent; border: none; font-weight: inherit; font-size: 16px;"/>
+                                        <span style="font-size: 14px; opacity: 0.9;">★</span>
+                                    </div>
+                                </div>
+                                
+                                <!-- Quick Info -->
+                                <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                                    <div style="display: flex; align-items: center; gap: 8px; color: #6c757d;">
+                                        <i class="fa fa-external-link" style="font-size: 14px;"></i>
+                                        <field name="url" widget="url" style="color: #007bff; text-decoration: none; font-weight: 500;"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Information Cards Grid -->
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-bottom: 25px;">
+                        <!-- Product Details Card -->
+                        <div style="background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%); padding: 25px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border: 1px solid #e9ecef;">
+                            <div style="display: flex; align-items: center; margin-bottom: 20px;">
+                                <div style="background: linear-gradient(45deg, #007bff, #6610f2); width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-right: 15px; box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);">
+                                    <i class="fa fa-info-circle" style="color: white; font-size: 18px;"></i>
+                                </div>
+                                <h3 style="margin: 0; color: #495057; font-weight: 600;">Product Details</h3>
+                            </div>
+                            <group name="product_info">
+                                <field name="brand" style="margin-bottom: 15px;"/>
+                                <field name="sku" style="margin-bottom: 15px;"/>
+                                <field name="availability" style="margin-bottom: 15px;"/>
+                            </group>
+                        </div>
+                        
+                        <!-- Analytics Card -->
+                        <div style="background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%); padding: 25px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border: 1px solid #e9ecef;">
+                            <div style="display: flex; align-items: center; margin-bottom: 20px;">
+                                <div style="background: linear-gradient(45deg, #28a745, #20c997); width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-right: 15px; box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);">
+                                    <i class="fa fa-chart-line" style="color: white; font-size: 18px;"></i>
+                                </div>
+                                <h3 style="margin: 0; color: #495057; font-weight: 600;">Analytics &amp; Reviews</h3>
+                            </div>
+                            <group name="rating_info">
+                                <field name="review_count" style="margin-bottom: 15px;"/>
+                                <field name="scraper_id" style="margin-bottom: 15px;"/>
+                            </group>
+                        </div>
+                    </div>
+                    
+                    <!-- Linked Product Card -->
+                    <div style="background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%); padding: 25px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border: 1px solid #e9ecef; margin-bottom: 25px;" invisible="not product_template_id">
+                        <div style="display: flex; align-items: center; margin-bottom: 20px;">
+                            <div style="background: linear-gradient(45deg, #6f42c1, #e83e8c); width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-right: 15px; box-shadow: 0 4px 15px rgba(111, 66, 193, 0.3);">
+                                <i class="fa fa-link" style="color: white; font-size: 18px;"></i>
+                            </div>
+                            <h3 style="margin: 0; color: #495057; font-weight: 600;">Linked Odoo Product</h3>
+                        </div>
+                        <group name="linked_product">
+                            <field name="product_template_id" readonly="1"/>
+                        </group>
+                    </div>
+                    
+                    <!-- Enhanced Notebook -->
+                    <div style="background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%); border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border: 1px solid #e9ecef; overflow: hidden;">
+                        <notebook style="border: none;">
+                            <page string="Product Details" name="product_details" style="padding: 0;">
+                                <div style="padding: 25px;">
+                                    <div style="display: flex; align-items: center; margin-bottom: 20px;">
+                                        <div style="background: linear-gradient(45deg, #007bff, #6610f2); width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-right: 15px; box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);">
+                                            <i class="fa fa-info-circle" style="color: white; font-size: 18px;"></i>
+                                        </div>
+                                        <h3 style="margin: 0; color: #495057; font-weight: 600;">Product Information</h3>
+                                    </div>
+                                    <group>
+                                        <field name="description" widget="html" nolabel="1" style="border-radius: 8px; border: 1px solid #dee2e6;"/>
+                                        <field name="category" string="Category"/>
+                                        <field name="specifications" widget="ace" options="{'mode': 'json'}" string="Specifications" style="border-radius: 8px; border: 1px solid #dee2e6;"/>
+                                    </group>
+                                </div>
+                            </page>
+                            <page string="Reviews &amp; Comments" name="reviews" style="padding: 0;">
+                                <div style="padding: 25px;">
+                                    <div style="display: flex; align-items: center; margin-bottom: 20px;">
+                                        <div style="background: linear-gradient(45deg, #ffc107, #fd7e14); width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-right: 15px; box-shadow: 0 4px 15px rgba(255, 193, 7, 0.3);">
+                                            <i class="fa fa-comments" style="color: white; font-size: 18px;"></i>
+                                        </div>
+                                        <h3 style="margin: 0; color: #495057; font-weight: 600;">Customer Reviews</h3>
+                                    </div>
+                                    
+                                    <!-- Review Summary -->
+                                    <div style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); padding: 20px; border-radius: 10px; margin-bottom: 20px; border: 1px solid #dee2e6;">
+                                        <div style="display: flex; gap: 30px; align-items: center;">
+                                            <div style="text-align: center;">
+                                                <div style="font-size: 24px; font-weight: bold; color: #495057; margin-bottom: 5px;">
+                                                    <field name="average_rating" widget="float" digits="[16,1]" nolabel="1"/>
+                                                </div>
+                                                <div style="color: #ffc107; font-size: 20px; margin-bottom: 5px;">★★★★★</div>
+                                                <div style="color: #6c757d; font-size: 14px;">Average Rating</div>
+                                            </div>
+                                            <div style="text-align: center;">
+                                                <div style="font-size: 24px; font-weight: bold; color: #495057; margin-bottom: 5px;">
+                                                    <field name="total_reviews" nolabel="1"/>
+                                                </div>
+                                                <div style="color: #6c757d; font-size: 14px;">Total Reviews</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Individual Reviews -->
+                                    <field name="review_ids" nolabel="1">
+                                        <tree string="Reviews" editable="false">
+                                            <field name="reviewer_name" string="Reviewer"/>
+                                            <field name="rating" string="Rating" widget="priority"/>
+                                            <field name="title" string="Title"/>
+                                            <field name="review_date" string="Date"/>
+                                            <field name="verified_purchase" string="Verified" widget="boolean_toggle"/>
+                                            <field name="helpful_count" string="Helpful"/>
+                                        </tree>
+                                        <form string="Review Details">
+                                            <sheet>
+                                                <group>
+                                                    <field name="reviewer_name"/>
+                                                    <field name="rating" widget="priority"/>
+                                                    <field name="title"/>
+                                                    <field name="review_date"/>
+                                                    <field name="verified_purchase"/>
+                                                    <field name="helpful_count"/>
+                                                    <field name="source_url" widget="url"/>
+                                                </group>
+                                                <group string="Review Content">
+                                                    <field name="content" widget="html" nolabel="1"/>
+                                                </group>
+                                                <group string="Raw Data">
+                                                    <field name="raw_data" widget="ace" options="{'mode': 'json'}" nolabel="1"/>
+                                                </group>
+                                            </sheet>
+                                        </form>
+                                    </field>
+                                </div>
+                            </page>
+                            <page string="Raw Data" name="raw_data" style="padding: 0;">
+                                <div style="padding: 25px;">
+                                    <div style="display: flex; align-items: center; margin-bottom: 20px;">
+                                        <div style="background: linear-gradient(45deg, #6f42c1, #e83e8c); width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-right: 15px; box-shadow: 0 4px 15px rgba(111, 66, 193, 0.3);">
+                                            <i class="fa fa-code" style="color: white; font-size: 18px;"></i>
+                                        </div>
+                                        <h3 style="margin: 0; color: #495057; font-weight: 600;">Raw Scraped Data</h3>
+                                    </div>
+                                    <field name="raw_data" widget="ace" options="{'mode': 'json'}" nolabel="1" style="border-radius: 8px; border: 1px solid #dee2e6;"/>
+                                </div>
+                            </page>
+                        </notebook>
+                    </div>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Scraped Product Tree View -->
+    <record id="view_ecom_scraped_product_tree" model="ir.ui.view">
+        <field name="name">ecom.scraped.product.tree</field>
+        <field name="model">ecom.scraped.product</field>
+        <field name="arch" type="xml">
+            <tree string="Scraped Products" decoration-success="processed==True" decoration-info="processed==False">
+                 <field name="image_url" widget="image" string="🖼️ Image" width="80px"/>
+                 <field name="name" string="🛍️ Product Name"/>
+                 <field name="price" string="💰 Price"/>
+                 <field name="currency" string="💱 Currency"/>
+                 <field name="brand" string="🏢 Brand"/>
+                 <field name="rating" string="⭐ Rating"/>
+                 <field name="processed" widget="boolean_toggle" string="✅ Processed"/>
+                 <field name="product_template_id" string="🔗 Linked Product"/>
+                 <field name="scraper_id" string="🕷️ Scraper"/>
+                 <field name="create_date" string="📅 Scraped"/>
+                 <button name="action_create_product" type="object" string="➕ Create" icon="fa-plus" 
+                         invisible="processed"/>
+                 <button name="action_view_product" type="object" string="👁️ View" icon="fa-external-link" 
+                         invisible="not product_template_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Scraped Product Kanban View -->
+    <record id="view_ecom_scraped_product_kanban" model="ir.ui.view">
+        <field name="name">ecom.scraped.product.kanban</field>
+        <field name="model">ecom.scraped.product</field>
+        <field name="arch" type="xml">
+            <kanban string="Scraped Products" default_group_by="processed" class="o_kanban_small_column">
+                <field name="name"/>
+                <field name="price"/>
+                <field name="currency"/>
+                <field name="brand"/>
+                <field name="rating"/>
+                <field name="image_url"/>
+                <field name="processed"/>
+                <field name="product_template_id"/>
+                <field name="review_count"/>
+                <field name="availability"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_card oe_kanban_global_click" 
+                             style="background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%); border-radius: 15px; box-shadow: 0 8px 25px rgba(0,0,0,0.1); border: 1px solid #e9ecef; overflow: hidden; transition: all 0.3s ease; margin: 8px; position: relative;">
+                            
+                            <!-- Enhanced Product Image Section -->
+                            <div style="position: relative; height: 200px; overflow: hidden; background: linear-gradient(45deg, #f8f9fa, #e9ecef);">
+                                <img t-att-src="record.image_url.raw_value" alt="Product Image" 
+                                     style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;"/>
+                                
+                                <!-- Image Overlay with Status -->
+                                <div style="position: absolute; top: 10px; right: 10px;">
+                                    <span t-if="record.processed.raw_value" 
+                                          style="background: linear-gradient(45deg, #28a745, #20c997); color: white; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3); display: flex; align-items: center; gap: 5px;">
+                                        <i class="fa fa-check" style="font-size: 10px;"></i>
+                                        Processed
+                                    </span>
+                                    <span t-if="!record.processed.raw_value" 
+                                          style="background: linear-gradient(45deg, #007bff, #6610f2); color: white; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3); display: flex; align-items: center; gap: 5px;">
+                                        <i class="fa fa-clock-o" style="font-size: 10px;"></i>
+                                        New
+                                    </span>
+                                </div>
+                                
+                                <!-- Price Badge -->
+                                <div style="position: absolute; bottom: 10px; left: 10px;" t-if="record.price.raw_value">
+                                    <div style="background: linear-gradient(45deg, #28a745, #20c997); color: white; padding: 8px 15px; border-radius: 25px; font-weight: 700; font-size: 16px; box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3); display: flex; align-items: center; gap: 5px;">
+                                        <i class="fa fa-tag" style="font-size: 12px;"></i>
+                                        <t t-esc="record.price.value"/> <t t-esc="record.currency.value"/>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Enhanced Product Details -->
+                            <div style="padding: 20px;">
+                                <!-- Product Title -->
+                                <div style="margin-bottom: 15px;">
+                                    <h4 style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 700; margin: 0; font-size: 16px; line-height: 1.3; min-height: 40px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+                                        <field name="name"/>
+                                    </h4>
+                                </div>
+                                
+                                <!-- Product Info Badges -->
+                                <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 15px;">
+                                    <div t-if="record.brand.raw_value" 
+                                         style="background: linear-gradient(45deg, #6f42c1, #e83e8c); color: white; padding: 4px 10px; border-radius: 15px; font-size: 11px; font-weight: 500; box-shadow: 0 2px 8px rgba(111, 66, 193, 0.3); display: flex; align-items: center; gap: 4px;">
+                                        <i class="fa fa-tag" style="font-size: 9px;"></i>
+                                        <t t-esc="record.brand.value"/>
+                                    </div>
+                                    <div t-if="record.rating.raw_value" 
+                                         style="background: linear-gradient(45deg, #ffc107, #fd7e14); color: white; padding: 4px 10px; border-radius: 15px; font-size: 11px; font-weight: 500; box-shadow: 0 2px 8px rgba(255, 193, 7, 0.3); display: flex; align-items: center; gap: 4px;">
+                                        <i class="fa fa-star" style="font-size: 9px;"></i>
+                                        <t t-esc="record.rating.value"/>/5
+                                    </div>
+                                </div>
+                                
+                                <!-- Action Buttons -->
+                                <div style="display: flex; gap: 8px; margin-top: 15px;">
+                                    <button name="action_create_product" type="object" 
+                                            style="flex: 1; background: linear-gradient(45deg, #28a745, #20c997); border: none; border-radius: 20px; padding: 8px 12px; color: white; font-weight: 600; font-size: 12px; box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3); transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; gap: 5px;"
+                                            t-if="!record.processed.raw_value">
+                                        <i class="fa fa-plus" style="font-size: 10px;"></i>
+                                        Create
+                                    </button>
+                                    <button name="action_view_product" type="object" 
+                                            style="flex: 1; background: linear-gradient(45deg, #007bff, #6610f2); border: none; border-radius: 20px; padding: 8px 12px; color: white; font-weight: 600; font-size: 12px; box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3); transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; gap: 5px;"
+                                            t-if="record.product_template_id.raw_value">
+                                        <i class="fa fa-external-link" style="font-size: 10px;"></i>
+                                        View
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Hover Effect Overlay -->
+                            <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%); opacity: 0; transition: opacity 0.3s ease; pointer-events: none;"></div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Actions -->
+    <record id="action_ecom_web_scraper" model="ir.actions.act_window">
+        <field name="name">Web Scrapers</field>
+        <field name="res_model">ecom.web.scraper</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first web scraper!
+            </p>
+            <p>
+                Web scrapers allow you to extract product information from e-commerce websites.
+                Simply enter a URL and let the scraper do the work for you.
+            </p>
+        </field>
+    </record>
+
+    <record id="action_ecom_scraped_product" model="ir.actions.act_window">
+        <field name="name">Scraped Products</field>
+        <field name="res_model">ecom.scraped.product</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No scraped products yet!
+            </p>
+            <p>
+                Scraped products will appear here after running web scrapers.
+                You can then create Odoo products from the scraped data.
+            </p>
+        </field>
+    </record>
+
+    <!-- Add method to view scraped products from scraper -->
+    <record id="action_view_scraped_products_from_scraper" model="ir.actions.act_window">
+        <field name="name">Scraped Products</field>
+        <field name="res_model">ecom.scraped.product</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('scraper_id', '=', active_id)]</field>
+        <field name="context">{'default_scraper_id': active_id}</field>
+    </record>
+
+    <!-- Menu Items -->
+    <menuitem id="menu_web_scraper_root"
+              name="Web Scraper"
+              parent="menu_ecom_root"
+              sequence="30"/>
+
+    <menuitem id="menu_web_scrapers"
+              name="Web Scrapers"
+              parent="menu_web_scraper_root"
+              action="action_ecom_web_scraper"
+              sequence="10"/>
+
+    <menuitem id="menu_scraped_products"
+              name="Scraped Products"
+              parent="menu_web_scraper_root"
+              action="action_ecom_scraped_product"
+              sequence="20"/>
+
+    <!-- Scraped Product Review Views -->
+    <record id="view_ecom_scraped_product_review_tree" model="ir.ui.view">
+        <field name="name">ecom.scraped.product.review.tree</field>
+        <field name="model">ecom.scraped.product.review</field>
+        <field name="arch" type="xml">
+            <tree string="Product Reviews">
+                <field name="scraped_product_id" string="Product"/>
+                <field name="reviewer_name" string="Reviewer"/>
+                <field name="rating" string="Rating" widget="priority"/>
+                <field name="title" string="Review Title"/>
+                <field name="review_date" string="Date"/>
+                <field name="verified_purchase" string="Verified" widget="boolean_toggle"/>
+                <field name="helpful_count" string="Helpful"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_ecom_scraped_product_review_form" model="ir.ui.view">
+        <field name="name">ecom.scraped.product.review.form</field>
+        <field name="model">ecom.scraped.product.review</field>
+        <field name="arch" type="xml">
+            <form string="Product Review">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="title" placeholder="Review Title..."/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="scraped_product_id" string="Product"/>
+                            <field name="reviewer_name" string="Reviewer Name"/>
+                            <field name="rating" string="Rating" widget="priority"/>
+                            <field name="review_date" string="Review Date"/>
+                        </group>
+                        <group>
+                            <field name="verified_purchase" string="Verified Purchase"/>
+                            <field name="helpful_count" string="Helpful Count"/>
+                            <field name="source_url" string="Source URL" widget="url"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Review Content" name="content">
+                            <field name="content" placeholder="Review content..." nolabel="1"/>
+                        </page>
+                        <page string="Raw Data" name="raw_data">
+                            <field name="raw_data" widget="ace" options="{'mode': 'json'}" nolabel="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ecom_scraped_product_review" model="ir.actions.act_window">
+        <field name="name">Product Reviews</field>
+        <field name="res_model">ecom.scraped.product.review</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No product reviews yet!
+            </p>
+            <p>
+                Product reviews will appear here after running detailed product scraping.
+                Use the "Detailed Scrape" button on scraped products to extract reviews.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_scraped_product_reviews"
+              name="Product Reviews"
+              parent="menu_web_scraper_root"
+              action="action_ecom_scraped_product_review"
+              sequence="30"/>
+
+</odoo>
+
+
