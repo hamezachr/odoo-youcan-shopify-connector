@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chart.js Test</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .chart-container {
+            width: 400px;
+            height: 300px;
+            margin: 20px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <h1>Chart.js Test</h1>
+    
+    <div class="chart-container">
+        <h3>Revenue Trend</h3>
+        <canvas id="revenueChart"></canvas>
+    </div>
+    
+    <div class="chart-container">
+        <h3>Order Status Distribution</h3>
+        <canvas id="statusChart"></canvas>
+    </div>
+    
+    <div class="chart-container">
+        <h3>Orders Trend</h3>
+        <canvas id="ordersChart"></canvas>
+    </div>
+    
+    <div class="chart-container">
+        <h3>Platform Distribution</h3>
+        <canvas id="platformChart"></canvas>
+    </div>
+    
+    <script>
+        // Revenue Chart Data
+        var revenueData = {
+            labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July'],
+            datasets: [{
+                label: 'Revenue',
+                data: [12000, 15000, 18000, 22000, 25000, 28000, 32000],
+                borderColor: 'rgb(75, 192, 192)',
+                backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                tension: 0.1
+            }]
+        };
+        
+        // Status Chart Data
+        var statusData = {
+            labels: ['Pending', 'Processing', 'Delivered', 'Cancelled'],
+            datasets: [{
+                data: [25, 35, 30, 10],
+                backgroundColor: [
+                    '#FF6384',
+                    '#36A2EB',
+                    '#FFCE56',
+                    '#FF9F40'
+                ]
+            }]
+        };
+        
+        // Orders Chart Data
+        var ordersData = {
+            labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July'],
+            datasets: [{
+                label: 'Orders',
+                data: [120, 150, 180, 220, 250, 280, 320],
+                backgroundColor: 'rgba(54, 162, 235, 0.5)',
+                borderColor: 'rgba(54, 162, 235, 1)',
+                borderWidth: 1
+            }]
+        };
+        
+        // Platform Chart Data
+        var platformData = {
+            labels: ['YouCan', 'Shopify', 'Other'],
+            datasets: [{
+                data: [60, 35, 5],
+                backgroundColor: [
+                    '#FF6384',
+                    '#36A2EB',
+                    '#FFCE56'
+                ]
+            }]
+        };
+        
+        // Render charts when page loads
+        window.addEventListener('load', function() {
+            // Revenue Chart
+            var revenueCanvas = document.getElementById('revenueChart');
+            if (revenueCanvas) {
+                new Chart(revenueCanvas.getContext('2d'), {
+                    type: 'line',
+                    data: revenueData,
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false
+                    }
+                });
+            }
+            
+            // Status Chart
+            var statusCanvas = document.getElementById('statusChart');
+            if (statusCanvas) {
+                new Chart(statusCanvas.getContext('2d'), {
+                    type: 'pie',
+                    data: statusData,
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false
+                    }
+                });
+            }
+            
+            // Orders Chart
+            var ordersCanvas = document.getElementById('ordersChart');
+            if (ordersCanvas) {
+                new Chart(ordersCanvas.getContext('2d'), {
+                    type: 'bar',
+                    data: ordersData,
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false
+                    }
+                });
+            }
+            
+            // Platform Chart
+            var platformCanvas = document.getElementById('platformChart');
+            if (platformCanvas) {
+                new Chart(platformCanvas.getContext('2d'), {
+                    type: 'doughnut',
+                    data: platformData,
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

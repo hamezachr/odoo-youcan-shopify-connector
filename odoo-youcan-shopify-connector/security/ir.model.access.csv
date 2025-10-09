@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ecom_connector,ecom_connector,model_ecom_connector,base.group_user,1,1,1,1
+access_ecom_product,ecom_product,model_ecom_product,base.group_user,1,1,1,1
+access_ecom_order,ecom_order,model_ecom_order,base.group_user,1,1,1,1
+access_ecom_sync_log,ecom_sync_log,model_ecom_sync_log,base.group_user,1,1,1,1
+access_ecom_dashboard,ecom_dashboard,model_ecom_dashboard,base.group_user,1,1,1,1
+access_ecom_ai_chatbot,ecom_ai_chatbot,model_ecom_ai_chatbot,base.group_user,1,1,1,1
+access_ecom_ai_chat_message,ecom_ai_chat_message,model_ecom_ai_chat_message,base.group_user,1,1,1,1
+

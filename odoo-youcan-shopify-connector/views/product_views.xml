@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- ===================== KANBAN VIEW (CARD DESIGN) ===================== -->
+<record id="view_ecom_product_kanban" model="ir.ui.view">
+    <field name="name">ecom.product.kanban</field>
+    <field name="model">ecom.product</field>
+    <field name="arch" type="xml">
+        <kanban class="o_kanban_dashboard o_ecom_product_kanban" default_group_by="connector_id" sample="1">
+            <!-- Search Panel -->
+            <searchpanel>
+                <field name="connector_id" string="Connecteur" icon="fa-plug"/>
+                <field name="platform" string="Plateforme" icon="fa-shopping-cart"/>
+            </searchpanel>
+            
+            <!-- Fields -->
+            <field name="name"/>
+            <field name="connector_id"/>
+            <field name="list_price"/>
+            <field name="currency_id"/>
+            <field name="external_id"/>
+            <field name="create_date"/>
+            <field name="platform"/>
+            <field name="quantity_on_hand"/>
+            <field name="quantity_sold"/>
+            <field name="total_revenue"/>
+            <field name="image"/>
+            <field name="image_url"/>
+            <field name="id"/>
+            <templates>
+                <t t-name="kanban-box">
+                    <div class="oe_kanban_card oe_kanban_global_click o_ecom_product_card product-card-hover" style="
+                        width: calc(25% - 20px); 
+                        min-width: 280px; 
+                        max-width: 320px;
+                        border-radius: 20px; 
+                        box-shadow: 0 12px 40px rgba(0,0,0,0.12); 
+                        margin: 10px; 
+                        background: white; 
+                        overflow: hidden; 
+                        transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); 
+                        border: 1px solid #e8eef7;
+                        position: relative;
+                        transform: translateY(0);
+                    ">
+                        <!-- Product Image Header -->
+                        <div style="position: relative; height: 180px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%, #f093fb 100%); overflow: hidden;">
+                            <!-- Animated Background Pattern -->
+                            <div class="float-animation" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-image: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 2px, transparent 2px), radial-gradient(circle at 80% 50%, rgba(255,255,255,0.1) 2px, transparent 2px); background-size: 30px 30px;"></div>
+                            
+                            <!-- Product Image or Fallback -->
+                            <t t-if="record.image.raw_value">
+                                <img t-att-src="kanban_image('ecom.product', 'image', record.id.raw_value)" style="width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 2;" alt="Product Image"/>
+                            </t>
+                            <t t-else="">
+                                <div style="display: flex; align-items: center; justify-content: center; height: 100%; font-size: 52px; color: rgba(255,255,255,0.8); position: relative; z-index: 2;">
+                                    🛍️
+                                </div>
+                            </t>
+                            
+                            <!-- Floating Heart Icon -->
+                            <div class="pulse-animation" style="position: absolute; top: 15px; left: 15px; font-size: 20px; color: rgba(255,255,255,0.8);">
+                                ❤️
+                            </div>
+                            
+                            <!-- Enhanced Overlay gradient -->
+                            <div style="position: absolute; bottom: 0; left: 0; right: 0; height: 70px; background: linear-gradient(transparent, rgba(0,0,0,0.8)); display: flex; align-items: end; padding: 15px; z-index: 3;">
+                                <h4 style="margin: 0; font-weight: 700; color: white; text-shadow: 0 2px 8px rgba(0,0,0,0.7); font-size: 15px; line-height: 1.3; letter-spacing: 0.3px;">
+                                    <field name="name"/>
+                                </h4>
+                            </div>
+                            
+                            <!-- Enhanced Platform Badge -->
+                            <div style="position: absolute; top: 15px; right: 15px; z-index: 4;">
+                                <span style="background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,255,255,0.85)); color: #2c3e50; padding: 6px 12px; border-radius: 20px; font-size: 10px; font-weight: 700; text-transform: uppercase; backdrop-filter: blur(15px); box-shadow: 0 4px 15px rgba(0,0,0,0.1); border: 1px solid rgba(255,255,255,0.3);">
+                                    <field name="platform"/>
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <!-- Enhanced Content Section -->
+                        <div style="padding: 22px;">
+                            <!-- Enhanced Connector Info -->
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
+                                <span style="background: linear-gradient(135deg, #f8f9fa, #e9ecef); color: #495057; padding: 8px 14px; border-radius: 25px; font-size: 11px; font-weight: 600; border: 1px solid #dee2e6; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+                                    🔗 <field name="connector_id"/>
+                                </span>
+                                <span style="background: linear-gradient(135deg, #e3f2fd, #bbdefb); color: #1565c0; padding: 5px 10px; border-radius: 15px; font-size: 9px; font-weight: 700; box-shadow: 0 2px 6px rgba(21, 101, 192, 0.2);">
+                                    #<field name="external_id"/>
+                                </span>
+                            </div>
+                            
+                            <!-- Premium Price Section -->
+                            <div style="background: linear-gradient(135deg, #4caf50 0%, #45a049 50%, #388e3c 100%); padding: 18px; border-radius: 16px; text-align: center; margin-bottom: 18px; box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4); position: relative; overflow: hidden;">
+                                <!-- Price Background Pattern -->
+                                <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-image: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.1) 1px, transparent 1px); background-size: 20px 20px;"></div>
+                                
+                                <div style="color: white; font-size: 26px; font-weight: 800; margin-bottom: 6px; position: relative; z-index: 2; text-shadow: 0 2px 4px rgba(0,0,0,0.3);">
+                                    <field name="list_price" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                                </div>
+                                <div style="color: rgba(255,255,255,0.95); font-size: 11px; font-weight: 600; position: relative; z-index: 2; letter-spacing: 0.5px;">💰 PRIX DE VENTE</div>
+                            </div>
+                            
+                            <!-- Quantity Information Section -->
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 15px; gap: 8px;">
+                                <div style="flex: 1; background: linear-gradient(135deg, #e8f5e8, #d4edda); padding: 12px; border-radius: 12px; text-align: center; border: 1px solid #c3e6cb;">
+                                    <div style="color: #155724; font-size: 16px; font-weight: 700; margin-bottom: 4px;">
+                                        <field name="quantity_on_hand"/>
+                                    </div>
+                                    <div style="color: #155724; font-size: 9px; font-weight: 600; letter-spacing: 0.3px;">📦 EN STOCK</div>
+                                </div>
+                                <div style="flex: 1; background: linear-gradient(135deg, #fff3cd, #ffeaa7); padding: 12px; border-radius: 12px; text-align: center; border: 1px solid #ffeaa7;">
+                                    <div style="color: #856404; font-size: 16px; font-weight: 700; margin-bottom: 4px;">
+                                        <field name="quantity_sold"/>
+                                    </div>
+                                    <div style="color: #856404; font-size: 9px; font-weight: 600; letter-spacing: 0.3px;">📈 VENDUES</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Revenue Information -->
+                            <div style="background: linear-gradient(135deg, #e3f2fd, #bbdefb); padding: 12px; border-radius: 12px; text-align: center; margin-bottom: 15px; border: 1px solid #90caf9;">
+                                <div style="color: #0d47a1; font-size: 18px; font-weight: 700; margin-bottom: 4px;">
+                                    <field name="total_revenue" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                                </div>
+                                <div style="color: #0d47a1; font-size: 9px; font-weight: 600; letter-spacing: 0.3px;">💰 CHIFFRE D'AFFAIRES</div>
+                            </div>
+
+                            <!-- Enhanced Footer Info -->
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 15px; border-top: 2px solid #f8f9fa;">
+                                <div style="display: flex; align-items: center; color: #6c757d; font-size: 10px; font-weight: 500;">
+                                    <span style="margin-right: 6px; font-size: 12px;">📅</span>
+                                    <field name="create_date" widget="date"/>
+                                </div>
+                                <div style="background: linear-gradient(135deg, #f8f9fa, #e9ecef); color: #495057; padding: 5px 10px; border-radius: 12px; font-size: 9px; font-weight: 700; box-shadow: 0 2px 6px rgba(0,0,0,0.08);">
+                                    ID: <field name="id"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </templates>
+        </kanban>
+    </field>
+</record>
+
+<!-- ===================== SEARCH VIEW ===================== -->
+<record id="view_ecom_product_search" model="ir.ui.view">
+    <field name="name">ecom.product.search</field>
+    <field name="model">ecom.product</field>
+    <field name="arch" type="xml">
+        <search string="🔍 Rechercher des produits">
+            <!-- Search Bar -->
+            <field name="name" string="Nom du produit" filter_domain="[('name', 'ilike', self)]"/>
+            <field name="external_id" string="ID Externe"/>
+            <field name="connector_id" string="Connecteur"/>
+            <field name="platform" string="Plateforme"/>
+            
+            <!-- Filters -->
+            <filter name="high_price" string="💎 Prix élevé (≥100)" domain="[('list_price', '>=', 100)]"/>
+            <filter name="medium_price" string="💰 Prix moyen (10-100)" domain="[('list_price', '>=', 10), ('list_price', '&lt;', 100)]"/>
+            <filter name="low_price" string="🏷️ Prix bas (&lt;10)" domain="[('list_price', '&lt;', 10)]"/>
+            
+            <separator/>
+            
+            <filter name="recent" string="📅 Récents (7 jours)" domain="[('create_date', '>=', (context_today() - datetime.timedelta(days=7)).strftime('%Y-%m-%d'))]"/>
+            <filter name="this_month" string="📆 Ce mois" domain="[('create_date', '>=', (context_today().replace(day=1)).strftime('%Y-%m-%d'))]"/>
+            
+            <!-- Group By -->
+            <group expand="0" string="Grouper par">
+                <filter name="group_connector" string="🔗 Connecteur" context="{'group_by': 'connector_id'}"/>
+                <filter name="group_platform" string="🛒 Plateforme" context="{'group_by': 'platform'}"/>
+                <filter name="group_price_range" string="💰 Gamme de prix" context="{'group_by': 'list_price'}"/>
+                <filter name="group_date" string="📅 Date de création" context="{'group_by': 'create_date:month'}"/>
+            </group>
+        </search>
+    </field>
+</record>
+
+    <!-- ===================== TREE VIEW (COMPACT) ===================== -->
+<record id="view_ecom_product_tree" model="ir.ui.view">
+    <field name="name">ecom.product.tree</field>
+    <field name="model">ecom.product</field>
+    <field name="arch" type="xml">
+        <tree decoration-info="list_price &gt;= 100" decoration-warning="list_price &gt;= 10 and list_price &lt; 100" decoration-muted="list_price &lt; 10">
+            <field name="image" widget="image" string="📸 Image" options="{'size': [40, 40]}"/>
+            <field name="name" widget="badge" string="🛍️ Produit"/>
+            <field name="connector_id" widget="badge" string="🔗 Connecteur"/>
+            <!-- Prix coloré selon valeur -->
+            <field name="list_price" widget="monetary" string="💰 Prix" options="{'currency_field': 'currency_id'}"/>
+            <field name="currency_id" invisible="1"/>
+            <field name="quantity_on_hand" string="📦 Stock" widget="float"/>
+            <field name="quantity_sold" string="📈 Vendues" widget="float"/>
+            <field name="total_revenue" string="💰 CA Total" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+            <field name="external_id" string="🆔 ID Externe"/>
+            <field name="is_pushed" string="☁️ Poussé" widget="boolean_toggle"/>
+            <field name="push_date" string="📤 Date push" widget="datetime" optional="hide"/>
+            <field name="image_url" string="🔗 URL Image" optional="hide"/>
+            <field name="create_date" string="📅 Créé le" widget="date"/>
+        </tree>
+    </field>
+</record>
+
+
+    <!-- ===================== FORM VIEW ===================== -->
+    <record id="view_ecom_product_form" model="ir.ui.view">
+        <field name="name">ecom.product.form</field>
+        <field name="model">ecom.product</field>
+        <field name="arch" type="xml">
+            <form string="🛍️ Produit e‑commerce">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_push_to_platform" type="object" 
+                                class="oe_stat_button" icon="fa-cloud-upload"
+                                invisible="external_id or is_pushed"
+                                string="Pousser vers plateforme"/>
+                        <button class="oe_stat_button" icon="fa-check-circle" 
+                                invisible="not is_pushed"
+                                string="Poussé" readonly="1"/>
+                        <button name="action_recompute_sales_stats" type="object" class="oe_stat_button" icon="fa-refresh" string="Recalculer statistiques" help="Recalcule les statistiques de vente basées sur les lignes de commande"/>
+                    </div>
+                    
+                    <!-- Product Image Avatar -->
+                    <field name="image" widget="image" class="oe_avatar" options="{'size': [150, 150]}" style="border-radius: 50%;"/>
+                    
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Awesome T‑Shirt" style="font-weight: 600;"/>
+                        </h1>
+                        <h3>
+                            <field name="platform" widget="badge" readonly="1"/>
+                        </h3>
+                    </div>
+
+                    <group>
+                        <group string="🔗 Informations de connexion">
+                            <field name="connector_id"/>
+                            <field name="external_id" readonly="1"/>
+                            <field name="product_id" string="Produit Odoo lié"/>
+                            <field name="is_pushed" readonly="1"/>
+                            <field name="push_date" readonly="1" invisible="not is_pushed"/>
+                        </group>
+                        <group string="💰 Informations de prix">
+                            <field name="list_price" widget="monetary"
+                                   options="{'currency_field': 'currency_id'}"/>
+                            <field name="currency_id"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <group string="📦 Gestion des stocks">
+                            <field name="quantity_on_hand" string="Quantité en stock"/>
+                        </group>
+                        <group string="📈 Statistiques de vente">
+                             <field name="quantity_sold" string="Quantité vendue" readonly="1"/>
+                             <field name="total_revenue" string="Chiffre d'affaires total" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/>
+                             <field name="avg_price" string="Prix moyen" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/>
+                         </group>
+                    </group>
+
+                    <notebook>
+                        <page string="📸 Images et médias">
+                            <group>
+                                <group string="Image principale">
+                                    <field name="image" widget="image" options="{'size': [300, 300]}"/>
+                                </group>
+                                <group string="Informations d'image">
+                                    <field name="image_url" string="URL de l'image source" readonly="1"/>
+                                    <field name="image_medium" widget="image" string="Image moyenne" readonly="1" options="{'size': [128, 128]}"/>
+                                    <field name="image_small" widget="image" string="Image petite" readonly="1" options="{'size': [64, 64]}"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="🔧 Informations techniques">
+                            <group>
+                                <group>
+                                    <field name="create_uid" string="Créé par" readonly="1"/>
+                                    <field name="create_date" string="Créé le" readonly="1"/>
+                                </group>
+                                <group>
+                                    <field name="write_uid" string="Modifié par" readonly="1"/>
+                                    <field name="write_date" string="Modifié le" readonly="1"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ===================== ACTION ===================== -->
+    <record id="action_ecom_product" model="ir.actions.act_window">
+        <field name="name">🛍️ Produits E-commerce</field>
+        <field name="res_model">ecom.product</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="view_id" ref="view_ecom_product_kanban"/>
+        <field name="search_view_id" ref="view_ecom_product_search"/>
+        <field name="context">{
+            'search_default_group_connector': 1,
+            'kanban_view_ref': 'ecommerce_connector.view_ecom_product_kanban'
+        }</field>
+        <field name="help" type="html">
+            <div style="text-align: center; padding: 40px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 12px; color: white; margin: 20px;">
+                <div style="font-size: 80px; margin-bottom: 20px;">🛍️</div>
+                <h2 style="margin: 0 0 15px 0; font-weight: 600;">Créez votre premier produit e-commerce !</h2>
+                <p style="margin: 0; font-size: 16px; opacity: 0.9;">
+                    Gérez vos produits synchronisés depuis différentes plateformes e-commerce.<br/>
+                    Interface moderne avec vue en cartes, recherche avancée et filtres intelligents.
+                </p>
+                <div style="margin-top: 20px;">
+                    <span style="background: rgba(255,255,255,0.2); padding: 8px 16px; border-radius: 20px; font-size: 14px;">💡 Astuce: Utilisez les filtres par prix pour organiser vos produits</span>
+                </div>
+            </div>
+        </field>
+    </record>
+</odoo>

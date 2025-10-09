@@ -1,0 +1,1966 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Dashboard Form View -->
+    <record id="view_ecom_dashboard_form" model="ir.ui.view">
+        <field name="name">ecom.dashboard.form</field>
+        <field name="model">ecom.dashboard</field>
+        <field name="arch" type="xml">
+            <form string="E-commerce Dashboard" create="false" delete="false" class="o_form_view_fullscreen">
+                <header>
+                    <div class="dashboard-header-actions d-flex justify-content-center align-items-center py-4" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%, #f093fb 200%); border-radius: 20px; margin-bottom: 30px; box-shadow: 0 8px 32px rgba(102, 126, 234, 0.3); position: relative; overflow: hidden;">
+                        <!-- Animated background particles -->
+                        <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%222%22 fill=%22rgba(255,255,255,0.1)%22%3E%3Canimate attributeName=%22r%22 values=%222;4;2%22 dur=%223s%22 repeatCount=%22indefinite%22/%3E%3C/circle%3E%3Ccircle cx=%2280%22 cy=%2230%22 r=%221.5%22 fill=%22rgba(255,255,255,0.15)%22%3E%3Canimate attributeName=%22r%22 values=%221.5;3;1.5%22 dur=%224s%22 repeatCount=%22indefinite%22/%3E%3C/circle%3E%3Ccircle cx=%2260%22 cy=%2270%22 r=%222.5%22 fill=%22rgba(255,255,255,0.1)%22%3E%3Canimate attributeName=%22r%22 values=%222.5;5;2.5%22 dur=%225s%22 repeatCount=%22indefinite%22/%3E%3C/circle%3E%3C/svg%3E'); opacity: 0.3;"></div>
+                        
+                        <div class="btn-group" role="group" style="gap: 20px; z-index: 2; position: relative;">
+                            <button name="action_refresh_dashboard" string="Refresh Dashboard" type="object" 
+                                    class="btn btn-light btn-lg shadow-lg premium-btn" 
+                                    style="border-radius: 30px; padding: 15px 30px; font-weight: 700; margin-right: 15px; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); border: none; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); color: #667eea;"
+                                    icon="fa-refresh">
+                                 Refresh Dashboard
+                            </button>
+                            <button name="action_view_orders" string="View All Orders" type="object" 
+                                    class="btn btn-light btn-lg shadow-lg premium-btn" 
+                                    style="border-radius: 30px; padding: 15px 30px; font-weight: 700; margin-right: 15px; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); border: none; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); color: #667eea;"
+                                    icon="fa-list">
+                                 View All Orders
+                            </button>
+                            <button name="action_export_report" string="Export Report" type="object" 
+                                    class="btn btn-light btn-lg shadow-lg premium-btn" 
+                                    style="border-radius: 30px; padding: 15px 30px; font-weight: 700; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); border: none; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); color: #667eea;"
+                                    icon="fa-download">
+                                 Export Report
+                            </button>
+                        </div>
+                        
+                        <!-- Enhanced Auto-refresh Status Indicators -->
+                        <div class="auto-refresh-status d-flex flex-column align-items-center mt-4" style="color: white; font-size: 0.95em; z-index: 2; position: relative;">
+                            <div class="auto-refresh-indicator d-flex align-items-center" style="font-weight: 700; margin-bottom: 8px; background: rgba(255,255,255,0.2); padding: 8px 16px; border-radius: 20px; backdrop-filter: blur(10px);">
+                                <div class="spinner-border spinner-border-sm me-2" role="status" style="width: 16px; height: 16px;"></div>
+                                Auto-refresh ACTIVE
+                            </div>
+                            <div class="last-refresh-time" style="opacity: 0.9; font-weight: 500;">Last updated: --:--:--</div>
+                            <div class="btn btn-sm btn-outline-light mt-3 toggle-auto-refresh-btn" style="border-radius: 20px; padding: 8px 20px; font-size: 0.85em; cursor: pointer; font-weight: 600; transition: all 0.3s ease; background: rgba(255,255,255,0.1); backdrop-filter: blur(5px);">
+                                <i class="fa fa-toggle-on me-1"></i> Toggle Auto-refresh
+                            </div>
+                        </div>
+                    </div>
+                </header>
+                
+                <sheet class="o_form_sheet_fullwidth" style="max-width: none; width: 100%; margin: 0; padding: 20px;">
+                    <!-- Enhanced Dashboard Title and Period Filter -->
+                    <div class="oe_title dashboard-title-section" style="text-align: center; margin-bottom: 40px; position: relative;">
+                        <div class="title-container" style="background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%); padding: 40px; border-radius: 25px; backdrop-filter: blur(10px); border: 1px solid rgba(102, 126, 234, 0.1);">
+                            <h1 class="dashboard-main-title" style="font-size: 3.5rem; font-weight: 800; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 15px; text-shadow: 0 4px 8px rgba(102, 126, 234, 0.2);">
+                                <i class="fa fa-dashboard" style="margin-right: 20px; color: #667eea; text-shadow: 0 2px 4px rgba(102, 126, 234, 0.3);"/>
+                                <field name="display_name" readonly="1"/>
+                            </h1>
+                            <p class="dashboard-subtitle" style="font-size: 1.3rem; color: #6c757d; font-weight: 500; margin: 0; letter-spacing: 0.5px;">Real-time E-commerce Analytics &amp; Insights</p>
+                            <div style="width: 100px; height: 4px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); margin: 20px auto; border-radius: 2px;"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Enhanced Period Filter Section -->
+                    <div class="dashboard-filter-wrapper" style="margin-bottom: 40px;">
+                        <div class="card filter-card" style="border: none; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(248,249,250,0.9) 100%); backdrop-filter: blur(10px);">
+                            <div class="card-header" style="background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%); border-bottom: 2px solid rgba(102, 126, 234, 0.1); border-radius: 20px 20px 0 0; padding: 25px;">
+                                <h5 style="margin: 0; font-size: 1.4rem; font-weight: 700; color: #495057;"><i class="fa fa-calendar text-info me-3" style="font-size: 1.2rem;"/> Time Period Analysis</h5>
+                                <p style="margin: 8px 0 0 0; color: #6c757d; font-size: 0.95rem;">Select your preferred time range for detailed analytics</p>
+                            </div>
+                            <div class="card-body">
+                                <div class="period-filter-buttons" style="padding: 25px;">
+                                    <field name="period_filter" invisible="1"/>
+                                    <div class="period-buttons-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-bottom: 20px;">
+                                        <button type="object" name="action_set_period_today" class="btn btn-outline-primary period-btn premium-period-btn" data-period="today" style="border-radius: 15px; padding: 15px 20px; font-weight: 600; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); border: 2px solid #667eea; background: rgba(102, 126, 234, 0.05);">
+                                            <i class="fa fa-calendar-day me-2"/> Today
+                                        </button>
+                                        <button type="object" name="action_set_period_yesterday" class="btn btn-outline-primary period-btn premium-period-btn" data-period="yesterday" style="border-radius: 15px; padding: 15px 20px; font-weight: 600; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); border: 2px solid #667eea; background: rgba(102, 126, 234, 0.05);">
+                                            <i class="fa fa-calendar-minus me-2"/> Yesterday
+                                        </button>
+                                        <button type="object" name="action_set_period_this_week" class="btn btn-outline-primary period-btn premium-period-btn" data-period="this_week" style="border-radius: 15px; padding: 15px 20px; font-weight: 600; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); border: 2px solid #667eea; background: rgba(102, 126, 234, 0.05);">
+                                            <i class="fa fa-calendar-week me-2"/> This Week
+                                        </button>
+                                        <button type="object" name="action_set_period_last_week" class="btn btn-outline-primary period-btn premium-period-btn" data-period="last_week" style="border-radius: 15px; padding: 15px 20px; font-weight: 600; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); border: 2px solid #667eea; background: rgba(102, 126, 234, 0.05);">
+                                            <i class="fa fa-calendar-week me-2"/> Last Week
+                                        </button>
+                                        <button type="object" name="action_set_period_this_month" class="btn btn-outline-primary period-btn premium-period-btn" data-period="this_month" style="border-radius: 15px; padding: 15px 20px; font-weight: 600; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); border: 2px solid #667eea; background: rgba(102, 126, 234, 0.05);">
+                                            <i class="fa fa-calendar me-2"/> This Month
+                                        </button>
+                                        <button type="object" name="action_set_period_last_month" class="btn btn-outline-primary period-btn premium-period-btn" data-period="last_month" style="border-radius: 15px; padding: 15px 20px; font-weight: 600; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); border: 2px solid #667eea; background: rgba(102, 126, 234, 0.05);">
+                                            <i class="fa fa-calendar me-2"/> Last Month
+                                        </button>
+                                        <button type="object" name="action_set_period_this_quarter" class="btn btn-outline-primary period-btn premium-period-btn" data-period="this_quarter" style="border-radius: 15px; padding: 15px 20px; font-weight: 600; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); border: 2px solid #667eea; background: rgba(102, 126, 234, 0.05);">
+                                            <i class="fa fa-calendar-alt me-2"/> This Quarter
+                                        </button>
+                                        <button type="object" name="action_set_period_last_quarter" class="btn btn-outline-primary period-btn premium-period-btn" data-period="last_quarter" style="border-radius: 15px; padding: 15px 20px; font-weight: 600; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); border: 2px solid #667eea; background: rgba(102, 126, 234, 0.05);">
+                                            <i class="fa fa-calendar-alt me-2"/> Last Quarter
+                                        </button>
+                                        <button type="object" name="action_set_period_this_year" class="btn btn-outline-primary period-btn premium-period-btn" data-period="this_year" style="border-radius: 15px; padding: 15px 20px; font-weight: 600; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); border: 2px solid #667eea; background: rgba(102, 126, 234, 0.05);">
+                                            <i class="fa fa-calendar-check me-2"/> This Year
+                                        </button>
+                                        <button type="object" name="action_set_period_last_year" class="btn btn-outline-primary period-btn premium-period-btn" data-period="last_year" style="border-radius: 15px; padding: 15px 20px; font-weight: 600; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); border: 2px solid #667eea; background: rgba(102, 126, 234, 0.05);">
+                                            <i class="fa fa-calendar-check me-2"/> Last Year
+                                        </button>
+                                        <button type="object" name="action_set_period_custom" class="btn btn-outline-warning period-btn premium-period-btn" data-period="custom" style="border-radius: 15px; padding: 15px 20px; font-weight: 600; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); border: 2px solid #ffc107; background: rgba(255, 193, 7, 0.05); grid-column: span 2;">
+                                            <i class="fa fa-calendar-plus me-2"/> Custom Period
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="custom-date-range mt-3" invisible="period_filter != 'custom'">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <label class="o_form_label" for="date_from">From Date:</label>
+                                            <field name="date_from" required="period_filter == 'custom'" on_change="1" placeholder="Start Date" class="form-control"/>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="o_form_label" for="date_to">To Date:</label>
+                                            <field name="date_to" required="period_filter == 'custom'" on_change="1" placeholder="End Date" class="form-control"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Enhanced Main KPI Cards -->
+                    <div class="row dashboard-kpi-section" style="width: 100%; margin: 0 0 50px 0; padding: 0 15px;">
+                        <div class="col-md-3" style="padding: 0 15px; margin-bottom: 30px;">
+                            <div class="card kpi-card kpi-orders premium-kpi-card" style="border: none; border-radius: 25px; background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(102, 126, 234, 0.05) 100%); backdrop-filter: blur(20px); box-shadow: 0 15px 35px rgba(102, 126, 234, 0.15), 0 5px 15px rgba(0,0,0,0.08); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; overflow: hidden; transform: translateY(0);">
+                                <!-- Animated background gradient -->
+                                <div style="position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(102, 126, 234, 0.1) 0%, transparent 70%); animation: float 6s ease-in-out infinite; pointer-events: none;"></div>
+                                <div class="card-body" style="padding: 35px 25px; position: relative; z-index: 2;">
+                                    <div class="kpi-header" style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 25px;">
+                                        <div class="kpi-icon-wrapper" style="width: 70px; height: 70px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);">
+                                            <i class="fa fa-shopping-cart kpi-icon" style="font-size: 1.8rem; color: white;"/>
+                                        </div>
+                                        <div class="kpi-trend" invisible="order_growth == 0" style="text-align: right;">
+                            <span class="growth-indicator positive" invisible="order_growth &lt; 0" style="background: rgba(40, 167, 69, 0.1); padding: 6px 12px; border-radius: 15px; color: #28a745; font-weight: 700; font-size: 0.85rem; display: inline-block;">
+                                <i class="fa fa-arrow-up me-1"/>
+                                <field name="order_growth" widget="float" digits="[16,1]" readonly="1"/>%
+                            </span>
+                            <span class="growth-indicator negative" invisible="order_growth &gt;= 0" style="background: rgba(220, 53, 69, 0.1); padding: 6px 12px; border-radius: 15px; color: #dc3545; font-weight: 700; font-size: 0.85rem; display: inline-block;">
+                                <i class="fa fa-arrow-down me-1"/>
+                                <field name="order_growth" widget="float" digits="[16,1]" readonly="1"/>%
+                            </span>
+                            <div class="previous-value" style="margin-top: 8px; font-size: 0.75rem; color: #6c757d; font-weight: 500;">
+                                Previous: <field name="previous_orders" widget="integer" readonly="1"/>
+                            </div>
+                        </div>
+                                    </div>
+                                    <div class="kpi-content" style="text-align: center;">
+                                        <h2 class="kpi-value" style="font-size: 2.8rem; font-weight: 800; color: #667eea; margin-bottom: 10px; text-shadow: 0 2px 4px rgba(102, 126, 234, 0.2);">
+                                            <field name="total_orders" widget="integer" readonly="1"/>
+                                        </h2>
+                                        <p class="kpi-label" style="font-size: 1.1rem; font-weight: 600; color: #495057; margin-bottom: 8px; letter-spacing: 0.5px;">Total Orders</p>
+                                        <div class="kpi-description" style="font-size: 0.9rem; color: #6c757d; font-weight: 500;">Orders processed this period</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-3" style="padding: 0 15px; margin-bottom: 30px;">
+                            <div class="card kpi-card kpi-revenue premium-kpi-card" style="border: none; border-radius: 25px; background: linear-gradient(135deg, rgba(40, 167, 69, 0.1) 0%, rgba(40, 167, 69, 0.05) 100%); backdrop-filter: blur(20px); box-shadow: 0 15px 35px rgba(40, 167, 69, 0.15), 0 5px 15px rgba(0,0,0,0.08); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; overflow: hidden; transform: translateY(0);">
+                                <!-- Animated background gradient -->
+                                <div style="position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(40, 167, 69, 0.1) 0%, transparent 70%); animation: float 8s ease-in-out infinite; pointer-events: none;"></div>
+                                <div class="card-body" style="padding: 35px 25px; position: relative; z-index: 2;">
+                                    <div class="kpi-header" style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 25px;">
+                                        <div class="kpi-icon-wrapper" style="width: 70px; height: 70px; background: linear-gradient(135deg, #28a745 0%, #20c997 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 25px rgba(40, 167, 69, 0.3);">
+                                            <i class="fa fa-money kpi-icon" style="font-size: 1.8rem; color: white;"/>
+                                        </div>
+                                        <div class="kpi-trend" invisible="revenue_growth == 0" style="text-align: right;">
+                                            <span class="growth-indicator positive" invisible="revenue_growth &lt; 0" style="background: rgba(40, 167, 69, 0.1); padding: 6px 12px; border-radius: 15px; color: #28a745; font-weight: 700; font-size: 0.85rem; display: inline-block;">
+                                                <i class="fa fa-arrow-up me-1"/>
+                                                <field name="revenue_growth" widget="float" digits="[16,1]" readonly="1"/>%
+                                            </span>
+                                            <span class="growth-indicator negative" invisible="revenue_growth &gt;= 0" style="background: rgba(220, 53, 69, 0.1); padding: 6px 12px; border-radius: 15px; color: #dc3545; font-weight: 700; font-size: 0.85rem; display: inline-block;">
+                                                <i class="fa fa-arrow-down me-1"/>
+                                                <field name="revenue_growth" widget="float" digits="[16,1]" readonly="1"/>%
+                                            </span>
+                                            <div class="previous-value" style="margin-top: 8px; font-size: 0.75rem; color: #6c757d; font-weight: 500;">
+                                                Previous: <field name="previous_revenue" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="kpi-content" style="text-align: center;">
+                                        <h2 class="kpi-value" style="font-size: 2.8rem; font-weight: 800; color: #28a745; margin-bottom: 10px; text-shadow: 0 2px 4px rgba(40, 167, 69, 0.2);">
+                                            <field name="total_revenue" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/>
+                                        </h2>
+                                        <p class="kpi-label" style="font-size: 1.1rem; font-weight: 600; color: #495057; margin-bottom: 8px; letter-spacing: 0.5px;">Total Revenue</p>
+                                        <div class="kpi-description" style="font-size: 0.9rem; color: #6c757d; font-weight: 500;">Revenue generated this period</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-3" style="padding: 0 15px; margin-bottom: 30px;">
+                            <div class="card kpi-card kpi-aov premium-kpi-card" style="border: none; border-radius: 25px; background: linear-gradient(135deg, rgba(118, 75, 162, 0.1) 0%, rgba(118, 75, 162, 0.05) 100%); backdrop-filter: blur(20px); box-shadow: 0 15px 35px rgba(118, 75, 162, 0.15), 0 5px 15px rgba(0,0,0,0.08); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; overflow: hidden; transform: translateY(0);">
+                                <!-- Animated background gradient -->
+                                <div style="position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(118, 75, 162, 0.1) 0%, transparent 70%); animation: float 10s ease-in-out infinite; pointer-events: none;"></div>
+                                <div class="card-body" style="padding: 35px 25px; position: relative; z-index: 2;">
+                                    <div class="kpi-header" style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 25px;">
+                                        <div class="kpi-icon-wrapper" style="width: 70px; height: 70px; background: linear-gradient(135deg, #764ba2 0%, #667eea 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 25px rgba(118, 75, 162, 0.3);">
+                                            <i class="fa fa-calculator kpi-icon" style="font-size: 1.8rem; color: white;"/>
+                                        </div>
+                                        <div class="kpi-trend" invisible="aov_growth == 0" style="text-align: right;">
+                                            <span class="growth-indicator positive" invisible="aov_growth &lt; 0" style="background: rgba(40, 167, 69, 0.1); padding: 6px 12px; border-radius: 15px; color: #28a745; font-weight: 700; font-size: 0.85rem; display: inline-block;">
+                                                <i class="fa fa-arrow-up me-1"/>
+                                                <field name="aov_growth" widget="float" digits="[16,1]" readonly="1"/>%
+                                            </span>
+                                            <span class="growth-indicator negative" invisible="aov_growth &gt;= 0" style="background: rgba(220, 53, 69, 0.1); padding: 6px 12px; border-radius: 15px; color: #dc3545; font-weight: 700; font-size: 0.85rem; display: inline-block;">
+                                                <i class="fa fa-arrow-down me-1"/>
+                                                <field name="aov_growth" widget="float" digits="[16,1]" readonly="1"/>%
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="kpi-content" style="text-align: center;">
+                                        <h2 class="kpi-value" style="font-size: 2.8rem; font-weight: 800; color: #764ba2; margin-bottom: 10px; text-shadow: 0 2px 4px rgba(118, 75, 162, 0.2);">
+                                            <field name="avg_order_value" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/>
+                                        </h2>
+                                        <p class="kpi-label" style="font-size: 1.1rem; font-weight: 600; color: #495057; margin-bottom: 8px; letter-spacing: 0.5px;">Average Order Value</p>
+                                        <div class="kpi-description" style="font-size: 0.9rem; color: #6c757d; font-weight: 500;">Average value per order</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-3" style="padding: 0 15px; margin-bottom: 30px;">
+                            <div class="card kpi-card kpi-conversion premium-kpi-card" style="border: none; border-radius: 25px; background: linear-gradient(135deg, rgba(255, 193, 7, 0.1) 0%, rgba(255, 193, 7, 0.05) 100%); backdrop-filter: blur(20px); box-shadow: 0 15px 35px rgba(255, 193, 7, 0.15), 0 5px 15px rgba(0,0,0,0.08); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; overflow: hidden; transform: translateY(0);">
+                                <!-- Animated background gradient -->
+                                <div style="position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(255, 193, 7, 0.1) 0%, transparent 70%); animation: float 12s ease-in-out infinite; pointer-events: none;"></div>
+                                <div class="card-body" style="padding: 35px 25px; position: relative; z-index: 2;">
+                                    <div class="kpi-header" style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 25px;">
+                                        <div class="kpi-icon-wrapper" style="width: 70px; height: 70px; background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 25px rgba(255, 193, 7, 0.3);">
+                                            <i class="fa fa-percent kpi-icon" style="font-size: 1.8rem; color: white;"/>
+                                        </div>
+                                        <div class="kpi-trend" invisible="conversion_growth == 0" style="text-align: right;">
+                                            <span class="growth-indicator positive" invisible="conversion_growth &lt; 0" style="background: rgba(40, 167, 69, 0.1); padding: 6px 12px; border-radius: 15px; color: #28a745; font-weight: 700; font-size: 0.85rem; display: inline-block;">
+                                                <i class="fa fa-arrow-up me-1"/>
+                                                <field name="conversion_growth" widget="float" digits="[16,1]" readonly="1"/>%
+                                            </span>
+                                            <span class="growth-indicator negative" invisible="conversion_growth &gt;= 0" style="background: rgba(220, 53, 69, 0.1); padding: 6px 12px; border-radius: 15px; color: #dc3545; font-weight: 700; font-size: 0.85rem; display: inline-block;">
+                                                <i class="fa fa-arrow-down me-1"/>
+                                                <field name="conversion_growth" widget="float" digits="[16,1]" readonly="1"/>%
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="kpi-content" style="text-align: center;">
+                                        <h2 class="kpi-value" style="font-size: 2.8rem; font-weight: 800; color: #ffc107; margin-bottom: 10px; text-shadow: 0 2px 4px rgba(255, 193, 7, 0.2);">
+                                            <field name="conversion_rate" widget="float" digits="[16,2]" readonly="1"/>%
+                                        </h2>
+                                        <p class="kpi-label" style="font-size: 1.1rem; font-weight: 600; color: #495057; margin-bottom: 8px; letter-spacing: 0.5px;">Conversion Rate</p>
+                                        <div class="kpi-description" style="font-size: 0.9rem; color: #6c757d; font-weight: 500;">Visitor to customer conversion</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Enhanced Charts Section -->
+                    <div class="dashboard-charts-wrapper" style="margin: 50px 0; padding: 0 15px;">
+                        <div class="section-header" style="text-align: center; margin-bottom: 50px; position: relative;">
+                            <!-- Decorative background -->
+                            <div style="position: absolute; top: -20px; left: 50%; transform: translateX(-50%); width: 100px; height: 4px; background: linear-gradient(90deg, #667eea 0%, #764ba2 100%); border-radius: 2px;"></div>
+                            <h3 style="font-size: 2.5rem; font-weight: 800; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 15px; letter-spacing: 1px;"><i class="fa fa-bar-chart" style="margin-right: 15px; color: #667eea;"/> Analytics Dashboard</h3>
+                            <p class="section-subtitle" style="font-size: 1.2rem; color: #6c757d; font-weight: 500; margin: 0; letter-spacing: 0.5px;">Visual insights into your e-commerce performance</p>
+                        </div>
+                        
+                        <div class="row dashboard-charts-section" style="width: 100%; margin: 0;">
+                            <div class="col-md-6" style="padding: 0 15px; margin-bottom: 30px;">
+                                <div class="card chart-card revenue-chart-card premium-chart-card" style="border: none; border-radius: 25px; background: linear-gradient(135deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.1) 100%); backdrop-filter: blur(20px); box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1), 0 5px 15px rgba(0,0,0,0.08); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; overflow: hidden;">
+                                    <!-- Animated background particles -->
+                                    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 20% 80%, rgba(102, 126, 234, 0.1) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(118, 75, 162, 0.1) 0%, transparent 50%); animation: float 15s ease-in-out infinite; pointer-events: none;"></div>
+                                    <div class="card-header chart-header" style="background: transparent; border: none; padding: 25px 25px 15px 25px; position: relative; z-index: 2;">
+                                        <div class="chart-title-wrapper" style="display: flex; align-items: center; flex: 1;">
+                                            <div style="width: 45px; height: 45px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 15px; display: flex; align-items: center; justify-content: center; margin-right: 15px; box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);">
+                                                <i class="fa fa-pie-chart chart-icon" style="color: white; font-size: 1.2rem;"/>
+                                            </div>
+                                            <h5 class="chart-title" style="font-size: 1.3rem; font-weight: 700; color: #2c3e50; margin: 0; letter-spacing: 0.5px;">Revenue Comparison</h5>
+                                        </div>
+                                        <div class="chart-actions">
+                                            <button name="action_expand_revenue_chart" type="object" class="btn btn-sm" style="background: rgba(102, 126, 234, 0.1); border: 2px solid rgba(102, 126, 234, 0.2); color: #667eea; border-radius: 12px; padding: 8px 12px; transition: all 0.3s ease;" title="Expand Chart">
+                                                <i class="fa fa-expand"/>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="card-body chart-body">
+                                        <div class="chart-container" style="position: relative; height: 300px; display: flex; align-items: center; justify-content: center;">
+                                            <canvas id="revenueChart" width="300" height="300" style="max-width: 300px; max-height: 300px;"></canvas>
+                                            <div class="chart-center-text" style="position: absolute; text-align: center; pointer-events: none;">
+                                                <div class="current-period-value" style="font-size: 24px; font-weight: bold; color: #2c3e50;">
+                                                    <field name="total_revenue" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/>
+                                                </div>
+                                                <div class="period-label" style="font-size: 12px; color: #7f8c8d; margin-top: 5px;">Current Period</div>
+                                            </div>
+                                        </div>
+                                        <div class="chart-legend" style="margin-top: 15px; display: flex; justify-content: center; gap: 20px;">
+                                            <div class="legend-item" style="display: flex; align-items: center; gap: 5px;">
+                                                <div style="width: 12px; height: 12px; background-color: #3498db; border-radius: 50%;"></div>
+                                                <span style="font-size: 12px; color: #2c3e50;">Current</span>
+                                            </div>
+                                            <div class="legend-item" style="display: flex; align-items: center; gap: 5px;">
+                                                <div style="width: 12px; height: 12px; background-color: #ecf0f1; border-radius: 50%;"></div>
+                                                <span style="font-size: 12px; color: #2c3e50;">Previous</span>
+                                            </div>
+                                        </div>
+                                        <field name="revenue_chart_data" invisible="1" readonly="1" widget="text"/>
+                                        <field name="previous_revenue" invisible="1" readonly="1" widget="monetary"/>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6" style="padding: 0 15px; margin-bottom: 30px;">
+                                <div class="card chart-card status-chart-card premium-chart-card" style="border: none; border-radius: 25px; background: linear-gradient(135deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.1) 100%); backdrop-filter: blur(20px); box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1), 0 5px 15px rgba(0,0,0,0.08); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; overflow: hidden;">
+                                    <!-- Animated background particles -->
+                                    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 80% 80%, rgba(23, 162, 184, 0.1) 0%, transparent 50%), radial-gradient(circle at 20% 20%, rgba(40, 167, 69, 0.1) 0%, transparent 50%); animation: float 18s ease-in-out infinite; pointer-events: none;"></div>
+                                    <div class="card-header chart-header" style="background: transparent; border: none; padding: 25px 25px 15px 25px; position: relative; z-index: 2;">
+                                        <div class="chart-title-wrapper" style="display: flex; align-items: center; flex: 1;">
+                                            <div style="width: 45px; height: 45px; background: linear-gradient(135deg, #17a2b8 0%, #28a745 100%); border-radius: 15px; display: flex; align-items: center; justify-content: center; margin-right: 15px; box-shadow: 0 8px 20px rgba(23, 162, 184, 0.3);">
+                                                <i class="fa fa-pie-chart chart-icon" style="color: white; font-size: 1.2rem;"/>
+                                            </div>
+                                            <h5 class="chart-title" style="font-size: 1.3rem; font-weight: 700; color: #2c3e50; margin: 0; letter-spacing: 0.5px;">Order Status Distribution</h5>
+                                        </div>
+                                        <div class="chart-actions">
+                                            <button name="action_expand_status_chart" type="object" class="btn btn-sm" style="background: rgba(23, 162, 184, 0.1); border: 2px solid rgba(23, 162, 184, 0.2); color: #17a2b8; border-radius: 12px; padding: 8px 12px; transition: all 0.3s ease;" title="Expand Chart">
+                                                <i class="fa fa-expand"/>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="card-body chart-body">
+                                        <div class="chart-container">
+                                            <canvas id="statusChart" width="400" height="200"></canvas>
+                                        </div>
+                                        <field name="status_chart_data" invisible="1" readonly="1" widget="text"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    
+                        <div class="row">
+                            <div class="col-md-6" style="padding: 0 15px; margin-bottom: 30px;">
+                                <div class="card chart-card orders-chart-card premium-chart-card" style="border: none; border-radius: 25px; background: linear-gradient(135deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.1) 100%); backdrop-filter: blur(20px); box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1), 0 5px 15px rgba(0,0,0,0.08); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; overflow: hidden;">
+                                    <!-- Animated background particles -->
+                                    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 30% 70%, rgba(40, 167, 69, 0.1) 0%, transparent 50%), radial-gradient(circle at 70% 30%, rgba(32, 201, 151, 0.1) 0%, transparent 50%); animation: float 20s ease-in-out infinite; pointer-events: none;"></div>
+                                    <div class="card-header chart-header" style="background: transparent; border: none; padding: 25px 25px 15px 25px; position: relative; z-index: 2;">
+                                        <div class="chart-title-wrapper" style="display: flex; align-items: center; flex: 1;">
+                                            <div style="width: 45px; height: 45px; background: linear-gradient(135deg, #28a745 0%, #20c997 100%); border-radius: 15px; display: flex; align-items: center; justify-content: center; margin-right: 15px; box-shadow: 0 8px 20px rgba(40, 167, 69, 0.3);">
+                                                <i class="fa fa-pie-chart chart-icon" style="color: white; font-size: 1.2rem;"/>
+                                            </div>
+                                            <h5 class="chart-title" style="font-size: 1.3rem; font-weight: 700; color: #2c3e50; margin: 0; letter-spacing: 0.5px;">Orders Comparison</h5>
+                                        </div>
+                                        <div class="chart-actions">
+                                            <button name="action_expand_orders_chart" type="object" class="btn btn-sm" style="background: rgba(40, 167, 69, 0.1); border: 2px solid rgba(40, 167, 69, 0.2); color: #28a745; border-radius: 12px; padding: 8px 12px; transition: all 0.3s ease;" title="Expand Chart">
+                                                <i class="fa fa-expand"/>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="card-body chart-body">
+                                        <div class="chart-container" style="position: relative; height: 300px; display: flex; align-items: center; justify-content: center;">
+                                            <canvas id="ordersChart" width="300" height="300" style="max-width: 300px; max-height: 300px;"></canvas>
+                                            <div class="chart-center-text" style="position: absolute; text-align: center; pointer-events: none;">
+                                                <div class="current-period-value" style="font-size: 24px; font-weight: bold; color: #2c3e50;">
+                                                    <field name="total_orders" widget="integer" readonly="1"/>
+                                                </div>
+                                                <div class="period-label" style="font-size: 12px; color: #7f8c8d; margin-top: 5px;">Current Period</div>
+                                            </div>
+                                        </div>
+                                        <div class="chart-legend" style="margin-top: 15px; display: flex; justify-content: center; gap: 20px;">
+                                            <div class="legend-item" style="display: flex; align-items: center; gap: 5px;">
+                                                <div style="width: 12px; height: 12px; background-color: #27ae60; border-radius: 50%;"></div>
+                                                <span style="font-size: 12px; color: #2c3e50;">Current</span>
+                                            </div>
+                                            <div class="legend-item" style="display: flex; align-items: center; gap: 5px;">
+                                                <div style="width: 12px; height: 12px; background-color: #ecf0f1; border-radius: 50%;"></div>
+                                                <span style="font-size: 12px; color: #2c3e50;">Previous</span>
+                                            </div>
+                                        </div>
+                                        <field name="orders_chart_data" invisible="1" readonly="1" widget="text"/>
+                                        <field name="previous_orders" invisible="1" readonly="1" widget="integer"/>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6" style="padding: 0 15px; margin-bottom: 30px;">
+                                <div class="card chart-card platform-chart-card premium-chart-card" style="border: none; border-radius: 25px; background: linear-gradient(135deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.1) 100%); backdrop-filter: blur(20px); box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1), 0 5px 15px rgba(0,0,0,0.08); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; overflow: hidden;">
+                                    <!-- Animated background particles -->
+                                    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 60% 40%, rgba(255, 193, 7, 0.1) 0%, transparent 50%), radial-gradient(circle at 40% 60%, rgba(253, 126, 20, 0.1) 0%, transparent 50%); animation: float 22s ease-in-out infinite; pointer-events: none;"></div>
+                                    <div class="card-header chart-header" style="background: transparent; border: none; padding: 25px 25px 15px 25px; position: relative; z-index: 2;">
+                                        <div class="chart-title-wrapper" style="display: flex; align-items: center; flex: 1;">
+                                            <div style="width: 45px; height: 45px; background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%); border-radius: 15px; display: flex; align-items: center; justify-content: center; margin-right: 15px; box-shadow: 0 8px 20px rgba(255, 193, 7, 0.3);">
+                                                <i class="fa fa-globe chart-icon" style="color: white; font-size: 1.2rem;"/>
+                                            </div>
+                                            <h5 class="chart-title" style="font-size: 1.3rem; font-weight: 700; color: #2c3e50; margin: 0; letter-spacing: 0.5px;">Platform Distribution</h5>
+                                        </div>
+                                        <div class="chart-actions">
+                                            <button name="action_expand_platform_chart" type="object" class="btn btn-sm" style="background: rgba(255, 193, 7, 0.1); border: 2px solid rgba(255, 193, 7, 0.2); color: #ffc107; border-radius: 12px; padding: 8px 12px; transition: all 0.3s ease;" title="Expand Chart">
+                                                <i class="fa fa-expand"/>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="card-body chart-body">
+                                        <div class="chart-container">
+                                            <canvas id="platformChart" width="400" height="200"></canvas>
+                                        </div>
+                                        <field name="platform_chart_data" invisible="1" readonly="1" widget="text"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Status Breakdown Cards -->
+                    <!-- Enhanced Status Breakdown Cards -->
+                    <div class="row dashboard-status-section" style="width: 100%; margin: 0 0 50px 0; padding: 0 15px;">
+                        <div class="col-md-4" style="padding: 0 15px; margin-bottom: 30px;">
+                            <div class="card status-card status-pending premium-kpi-card" style="border: none; border-radius: 25px; background: linear-gradient(135deg, rgba(255, 193, 7, 0.1) 0%, rgba(255, 193, 7, 0.05) 100%); backdrop-filter: blur(20px); box-shadow: 0 15px 35px rgba(255, 193, 7, 0.15), 0 5px 15px rgba(0,0,0,0.08); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; overflow: hidden; transform: translateY(0);">
+                                <!-- Animated background gradient -->
+                                <div style="position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(255, 193, 7, 0.1) 0%, transparent 70%); animation: float 7s ease-in-out infinite; pointer-events: none;"></div>
+                                <div class="card-body" style="padding: 35px 25px; position: relative; z-index: 2;">
+                                    <button name="action_view_pending_orders" type="object" class="btn btn-link status-btn" style="width: 100%; padding: 0; border: none; background: none; text-decoration: none;">
+                                        <div class="kpi-header" style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 25px;">
+                                            <div class="kpi-icon-wrapper" style="width: 70px; height: 70px; background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 25px rgba(255, 193, 7, 0.3);">
+                                                <i class="fa fa-clock-o kpi-icon" style="font-size: 1.8rem; color: white;"/>
+                                            </div>
+                                        </div>
+                                        <div class="kpi-content" style="text-align: center;">
+                                            <h2 class="kpi-value" style="font-size: 2.8rem; font-weight: 800; color: #ffc107; margin-bottom: 10px; text-shadow: 0 2px 4px rgba(255, 193, 7, 0.2);">
+                                                <field name="pending_orders" widget="integer" readonly="1"/>
+                                            </h2>
+                                            <p class="kpi-label" style="font-size: 1.1rem; font-weight: 600; color: #495057; margin-bottom: 8px; letter-spacing: 0.5px;">Pending Orders</p>
+                                            <div class="kpi-description" style="font-size: 0.9rem; color: #6c757d; font-weight: 500;">Orders awaiting processing</div>
+                                        </div>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-4" style="padding: 0 15px; margin-bottom: 30px;">
+                            <div class="card status-card status-delivered premium-kpi-card" style="border: none; border-radius: 25px; background: linear-gradient(135deg, rgba(40, 167, 69, 0.1) 0%, rgba(40, 167, 69, 0.05) 100%); backdrop-filter: blur(20px); box-shadow: 0 15px 35px rgba(40, 167, 69, 0.15), 0 5px 15px rgba(0,0,0,0.08); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; overflow: hidden; transform: translateY(0);">
+                                <!-- Animated background gradient -->
+                                <div style="position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(40, 167, 69, 0.1) 0%, transparent 70%); animation: float 9s ease-in-out infinite; pointer-events: none;"></div>
+                                <div class="card-body" style="padding: 35px 25px; position: relative; z-index: 2;">
+                                    <button name="action_view_delivered_orders" type="object" class="btn btn-link status-btn" style="width: 100%; padding: 0; border: none; background: none; text-decoration: none;">
+                                        <div class="kpi-header" style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 25px;">
+                                            <div class="kpi-icon-wrapper" style="width: 70px; height: 70px; background: linear-gradient(135deg, #28a745 0%, #20c997 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 25px rgba(40, 167, 69, 0.3);">
+                                                <i class="fa fa-check-circle kpi-icon" style="font-size: 1.8rem; color: white;"/>
+                                            </div>
+                                        </div>
+                                        <div class="kpi-content" style="text-align: center;">
+                                            <h2 class="kpi-value" style="font-size: 2.8rem; font-weight: 800; color: #28a745; margin-bottom: 10px; text-shadow: 0 2px 4px rgba(40, 167, 69, 0.2);">
+                                                <field name="delivered_orders" widget="integer" readonly="1"/>
+                                            </h2>
+                                            <p class="kpi-label" style="font-size: 1.1rem; font-weight: 600; color: #495057; margin-bottom: 8px; letter-spacing: 0.5px;">Delivered Orders</p>
+                                            <div class="kpi-description" style="font-size: 0.9rem; color: #6c757d; font-weight: 500;">Successfully completed orders</div>
+                                        </div>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-4" style="padding: 0 15px; margin-bottom: 30px;">
+                            <div class="card status-card status-cancelled premium-kpi-card" style="border: none; border-radius: 25px; background: linear-gradient(135deg, rgba(220, 53, 69, 0.1) 0%, rgba(220, 53, 69, 0.05) 100%); backdrop-filter: blur(20px); box-shadow: 0 15px 35px rgba(220, 53, 69, 0.15), 0 5px 15px rgba(0,0,0,0.08); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; overflow: hidden; transform: translateY(0);">
+                                <!-- Animated background gradient -->
+                                <div style="position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(220, 53, 69, 0.1) 0%, transparent 70%); animation: float 11s ease-in-out infinite; pointer-events: none;"></div>
+                                <div class="card-body" style="padding: 35px 25px; position: relative; z-index: 2;">
+                                    <button name="action_view_cancelled_orders" type="object" class="btn btn-link status-btn" style="width: 100%; padding: 0; border: none; background: none; text-decoration: none;">
+                                        <div class="kpi-header" style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 25px;">
+                                            <div class="kpi-icon-wrapper" style="width: 70px; height: 70px; background: linear-gradient(135deg, #dc3545 0%, #e83e8c 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 25px rgba(220, 53, 69, 0.3);">
+                                                <i class="fa fa-times-circle kpi-icon" style="font-size: 1.8rem; color: white;"/>
+                                            </div>
+                                        </div>
+                                        <div class="kpi-content" style="text-align: center;">
+                                            <h2 class="kpi-value" style="font-size: 2.8rem; font-weight: 800; color: #dc3545; margin-bottom: 10px; text-shadow: 0 2px 4px rgba(220, 53, 69, 0.2);">
+                                                <field name="cancelled_orders" widget="integer" readonly="1"/>
+                                            </h2>
+                                            <p class="kpi-label" style="font-size: 1.1rem; font-weight: 600; color: #495057; margin-bottom: 8px; letter-spacing: 0.5px;">Cancelled Orders</p>
+                                            <div class="kpi-description" style="font-size: 0.9rem; color: #6c757d; font-weight: 500;">Orders that were cancelled</div>
+                                        </div>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Enhanced Platform Performance Cards -->
+                    <div class="row dashboard-platform-section" style="width: 100%; margin: 0 0 50px 0; padding: 0 15px;">
+                        <div class="col-md-6" style="padding: 0 15px; margin-bottom: 30px;">
+                            <div class="card platform-card platform-youcan premium-kpi-card" style="border: none; border-radius: 25px; background: linear-gradient(135deg, rgba(23, 162, 184, 0.1) 0%, rgba(23, 162, 184, 0.05) 100%); backdrop-filter: blur(20px); box-shadow: 0 15px 35px rgba(23, 162, 184, 0.15), 0 5px 15px rgba(0,0,0,0.08); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; overflow: hidden; transform: translateY(0);">
+                                <!-- Animated background gradient -->
+                                <div style="position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(23, 162, 184, 0.1) 0%, transparent 70%); animation: float 8s ease-in-out infinite; pointer-events: none;"></div>
+                                <div class="card-body" style="padding: 35px 25px; position: relative; z-index: 2;">
+                                    <div class="kpi-header" style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 25px;">
+                                        <div class="kpi-icon-wrapper" style="width: 70px; height: 70px; background: linear-gradient(135deg, #17a2b8 0%, #6f42c1 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 25px rgba(23, 162, 184, 0.3);">
+                                            <i class="fa fa-shopping-bag kpi-icon" style="font-size: 1.8rem; color: white;"/>
+                                        </div>
+                                    </div>
+                                    <div class="kpi-content" style="text-align: center;">
+                                        <h2 class="kpi-value" style="font-size: 1.8rem; font-weight: 700; color: #17a2b8; margin-bottom: 15px; text-shadow: 0 2px 4px rgba(23, 162, 184, 0.2);">YouCan Platform</h2>
+                                        <div class="platform-stats" style="display: flex; flex-direction: column; gap: 15px;">
+                                            <div class="stat-item" style="display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; background: rgba(255,255,255,0.1); border-radius: 15px; backdrop-filter: blur(10px);">
+                                                <span class="stat-label" style="font-size: 1rem; font-weight: 600; color: #495057;">Total Orders:</span>
+                                                <span class="stat-value" style="font-size: 1.4rem; font-weight: 800; color: #17a2b8;">
+                                                    <field name="youcan_orders" widget="integer" readonly="1"/>
+                                                </span>
+                                            </div>
+                                            <div class="stat-item" style="display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; background: rgba(255,255,255,0.1); border-radius: 15px; backdrop-filter: blur(10px);">
+                                                <span class="stat-label" style="font-size: 1rem; font-weight: 600; color: #495057;">Revenue:</span>
+                                                <span class="stat-value" style="font-size: 1.4rem; font-weight: 800; color: #17a2b8;">
+                                                    <field name="youcan_revenue" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6" style="padding: 0 15px; margin-bottom: 30px;">
+                            <div class="card platform-card platform-shopify premium-kpi-card" style="border: none; border-radius: 25px; background: linear-gradient(135deg, rgba(111, 66, 193, 0.1) 0%, rgba(111, 66, 193, 0.05) 100%); backdrop-filter: blur(20px); box-shadow: 0 15px 35px rgba(111, 66, 193, 0.15), 0 5px 15px rgba(0,0,0,0.08); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; overflow: hidden; transform: translateY(0);">
+                                <!-- Animated background gradient -->
+                                <div style="position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(111, 66, 193, 0.1) 0%, transparent 70%); animation: float 10s ease-in-out infinite; pointer-events: none;"></div>
+                                <div class="card-body" style="padding: 35px 25px; position: relative; z-index: 2;">
+                                    <div class="kpi-header" style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 25px;">
+                                        <div class="kpi-icon-wrapper" style="width: 70px; height: 70px; background: linear-gradient(135deg, #6f42c1 0%, #e83e8c 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 25px rgba(111, 66, 193, 0.3);">
+                                            <i class="fa fa-store kpi-icon" style="font-size: 1.8rem; color: white;"/>
+                                        </div>
+                                    </div>
+                                    <div class="kpi-content" style="text-align: center;">
+                                        <h2 class="kpi-value" style="font-size: 1.8rem; font-weight: 700; color: #6f42c1; margin-bottom: 15px; text-shadow: 0 2px 4px rgba(111, 66, 193, 0.2);">Shopify Platform</h2>
+                                        <div class="platform-stats" style="display: flex; flex-direction: column; gap: 15px;">
+                                            <div class="stat-item" style="display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; background: rgba(255,255,255,0.1); border-radius: 15px; backdrop-filter: blur(10px);">
+                                                <span class="stat-label" style="font-size: 1rem; font-weight: 600; color: #495057;">Total Orders:</span>
+                                                <span class="stat-value" style="font-size: 1.4rem; font-weight: 800; color: #6f42c1;">
+                                                    <field name="shopify_orders" widget="integer" readonly="1"/>
+                                                </span>
+                                            </div>
+                                            <div class="stat-item" style="display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; background: rgba(255,255,255,0.1); border-radius: 15px; backdrop-filter: blur(10px);">
+                                                <span class="stat-label" style="font-size: 1rem; font-weight: 600; color: #495057;">Revenue:</span>
+                                                <span class="stat-value" style="font-size: 1.4rem; font-weight: 800; color: #6f42c1;">
+                                                    <field name="shopify_revenue" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Enhanced Data Tables Section -->
+                    <div class="row dashboard-tables-section" style="width: 100%; margin: 0 0 50px 0; padding: 0 15px;">
+                        <div class="col-md-6" style="padding: 0 15px; margin-bottom: 30px;">
+                            <div class="card table-card premium-kpi-card" style="border: none; border-radius: 25px; background: linear-gradient(135deg, rgba(253, 126, 20, 0.1) 0%, rgba(253, 126, 20, 0.05) 100%); backdrop-filter: blur(20px); box-shadow: 0 15px 35px rgba(253, 126, 20, 0.15), 0 5px 15px rgba(0,0,0,0.08); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; overflow: hidden; transform: translateY(0);">
+                                <!-- Animated background gradient -->
+                                <div style="position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(253, 126, 20, 0.1) 0%, transparent 70%); animation: float 9s ease-in-out infinite; pointer-events: none;"></div>
+                                <div class="card-header" style="background: none; border: none; padding: 25px 25px 0 25px; position: relative; z-index: 2;">
+                                    <div class="kpi-header" style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px;">
+                                        <div class="kpi-icon-wrapper" style="width: 60px; height: 60px; background: linear-gradient(135deg, #fd7e14 0%, #ffc107 100%); border-radius: 18px; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(253, 126, 20, 0.3);">
+                                            <i class="fa fa-trophy kpi-icon" style="font-size: 1.5rem; color: white;"/>
+                                        </div>
+                                    </div>
+                                    <h4 class="kpi-label" style="font-size: 1.3rem; font-weight: 700; color: #fd7e14; margin-bottom: 8px; letter-spacing: 0.5px; text-shadow: 0 2px 4px rgba(253, 126, 20, 0.2);">Top Performing Products</h4>
+                                    <div class="kpi-description" style="font-size: 0.9rem; color: #6c757d; font-weight: 500; margin-bottom: 15px;">Best selling products by revenue</div>
+                                </div>
+                                <div class="card-body" style="padding: 0 25px 25px 25px; position: relative; z-index: 2;">
+                                    <field name="top_products_ids" nolabel="1">
+                                        <tree create="false" edit="false" delete="false">
+                                            <field name="name"/>
+                                            <field name="quantity_sold"/>
+                                            <field name="total_revenue" widget="monetary"/>
+                                            <field name="avg_price" widget="monetary"/>
+                                        </tree>
+                                    </field>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6" style="padding: 0 15px; margin-bottom: 30px;">
+                            <div class="card table-card premium-kpi-card" style="border: none; border-radius: 25px; background: linear-gradient(135deg, rgba(32, 201, 151, 0.1) 0%, rgba(32, 201, 151, 0.05) 100%); backdrop-filter: blur(20px); box-shadow: 0 15px 35px rgba(32, 201, 151, 0.15), 0 5px 15px rgba(0,0,0,0.08); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; overflow: hidden; transform: translateY(0);">
+                                <!-- Animated background gradient -->
+                                <div style="position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(32, 201, 151, 0.1) 0%, transparent 70%); animation: float 11s ease-in-out infinite; pointer-events: none;"></div>
+                                <div class="card-header" style="background: none; border: none; padding: 25px 25px 0 25px; position: relative; z-index: 2;">
+                                    <div class="kpi-header" style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px;">
+                                        <div class="kpi-icon-wrapper" style="width: 60px; height: 60px; background: linear-gradient(135deg, #20c997 0%, #17a2b8 100%); border-radius: 18px; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(32, 201, 151, 0.3);">
+                                            <i class="fa fa-list-alt kpi-icon" style="font-size: 1.5rem; color: white;"/>
+                                        </div>
+                                    </div>
+                                    <h4 class="kpi-label" style="font-size: 1.3rem; font-weight: 700; color: #20c997; margin-bottom: 8px; letter-spacing: 0.5px; text-shadow: 0 2px 4px rgba(32, 201, 151, 0.2);">All Orders</h4>
+                                    <div class="kpi-description" style="font-size: 0.9rem; color: #6c757d; font-weight: 500; margin-bottom: 15px;">Complete order history overview</div>
+                                </div>
+                                <div class="card-body" style="padding: 0 25px 25px 25px; position: relative; z-index: 2;">
+                                    <field name="order_ids" nolabel="1">
+                                        <tree create="false" edit="false" delete="false">
+                                            <field name="name"/>
+                                            <field name="customer_name"/>
+                                            <field name="platform"/>
+                                            <field name="total_amount" widget="monetary"/>
+                                            <field name="status"/>
+                                            <field name="date_order"/>
+                                        </tree>
+                                    </field>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    
+    <!-- Dashboard Tree View -->
+    <record id="view_ecom_dashboard_tree" model="ir.ui.view">
+        <field name="name">ecom.dashboard.tree</field>
+        <field name="model">ecom.dashboard</field>
+        <field name="arch" type="xml">
+            <tree string="E-commerce Dashboards">
+                <field name="display_name"/>
+                <field name="period_filter"/>
+                <field name="total_orders"/>
+                <field name="total_revenue" widget="monetary"/>
+                <field name="avg_order_value" widget="monetary"/>
+                <field name="conversion_rate"/>
+            </tree>
+        </field>
+    </record>
+    
+    <!-- Dashboard Search View -->
+    <record id="view_ecom_dashboard_search" model="ir.ui.view">
+        <field name="name">ecom.dashboard.search</field>
+        <field name="model">ecom.dashboard</field>
+        <field name="arch" type="xml">
+            <search string="Search Dashboards">
+                <field name="display_name"/>
+                <field name="period_filter"/>
+                <filter string="Today" name="today" domain="[('period_filter', '=', 'today')]"/>
+                <filter string="This Week" name="this_week" domain="[('period_filter', '=', 'this_week')]"/>
+                <filter string="This Month" name="this_month" domain="[('period_filter', '=', 'this_month')]"/>
+                <filter string="This Year" name="this_year" domain="[('period_filter', '=', 'this_year')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Period" name="group_period" context="{'group_by': 'period_filter'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    
+    <!-- Dashboard Action -->
+    <record id="action_ecom_dashboard" model="ir.actions.act_window">
+        <field name="name">E-commerce Dashboard</field>
+        <field name="res_model">ecom.dashboard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_ecom_dashboard_form"/>
+        <field name="target">current</field>
+        <field name="res_id" ref="default_dashboard"/>
+        <field name="context">{'create': False, 'delete': False}</field>
+    </record>
+    
+    <!-- Dashboard Menu -->
+    <menuitem id="menu_ecom_dashboard"
+              name="Dashboard"
+              parent="menu_ecom_root"
+              action="action_ecom_dashboard"
+              sequence="1"/>
+    
+    <!-- Dashboard Styles -->
+    <template id="dashboard_assets" name="Dashboard Assets">
+        <xpath expr="." position="inside">
+            <style>
+                /* Animation Keyframes */
+                @keyframes fadeInUp {
+                    from {
+                        opacity: 0;
+                        transform: translateY(30px);
+                    }
+                    to {
+                        opacity: 1;
+                        transform: translateY(0);
+                    }
+                }
+                
+                @keyframes pulse {
+                    0% {
+                        transform: scale(1);
+                    }
+                    50% {
+                        transform: scale(1.02);
+                    }
+                    100% {
+                        transform: scale(1);
+                    }
+                }
+                
+                @keyframes shimmer {
+                    0% {
+                        background-position: -200px 0;
+                    }
+                    100% {
+                        background-position: calc(200px + 100%) 0;
+                    }
+                }
+                
+                @keyframes slideInRight {
+                    from {
+                        opacity: 0;
+                        transform: translateX(50px);
+                    }
+                    to {
+                        opacity: 1;
+                        transform: translateX(0);
+                    }
+                }
+                
+                /* Dashboard General Styles */
+                .dashboard-container {
+                    padding: 20px;
+                    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+                    min-height: 100vh;
+                    animation: fadeInUp 0.8s ease-out;
+                }
+                
+                .dashboard-header {
+                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                    color: white;
+                    padding: 25px;
+                    border-radius: 15px;
+                    margin-bottom: 30px;
+                    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+                    position: relative;
+                    overflow: hidden;
+                    backdrop-filter: blur(10px);
+                    border: 1px solid rgba(255, 255, 255, 0.2);
+                }
+                
+                .dashboard-header::before {
+                    content: '';
+                    position: absolute;
+                    top: -50%;
+                    right: -50%;
+                    width: 100%;
+                    height: 100%;
+                    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+                    transform: rotate(45deg);
+                }
+                
+                .dashboard-title {
+                    margin: 0;
+                    font-size: 2.8rem;
+                    font-weight: 300;
+                    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+                    position: relative;
+                    z-index: 1;
+                }
+                
+                .dashboard-subtitle {
+                    margin: 8px 0 0 0;
+                    opacity: 0.9;
+                    font-size: 1.2rem;
+                    position: relative;
+                    z-index: 1;
+                }
+                
+                .dashboard-icon {
+                    font-size: 2.2rem;
+                    margin-right: 15px;
+                    opacity: 0.9;
+                    position: relative;
+                    z-index: 1;
+                }
+                
+                .dashboard-filter-section {
+                    background: white;
+                    padding: 30px;
+                    border-radius: 15px;
+                    margin-bottom: 30px;
+                    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+                    border: 1px solid #e9ecef;
+                    position: relative;
+                    overflow: hidden;
+                }
+                
+                .dashboard-filter-section::before {
+                    content: '';
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    height: 4px;
+                    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+                }
+                
+                /* Period Filter Buttons */
+                .period-filter-buttons {
+                    margin-bottom: 20px;
+                }
+                
+                .period-buttons {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 8px;
+                    justify-content: center;
+                }
+                
+                .period-btn {
+                    border-radius: 25px;
+                    padding: 8px 16px;
+                    font-size: 13px;
+                    font-weight: 500;
+                    transition: all 0.3s ease;
+                    border: 2px solid;
+                    min-width: 120px;
+                    text-align: center;
+                    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+                }
+                
+                .period-btn:hover {
+                    transform: translateY(-2px);
+                    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+                }
+                
+                .period-btn i {
+                    margin-right: 6px;
+                }
+                
+                .btn-outline-primary.period-btn {
+                    border-color: #007bff;
+                    color: #007bff;
+                    background-color: transparent;
+                }
+                
+                .btn-outline-primary.period-btn:hover {
+                    background-color: #007bff;
+                    color: white;
+                }
+                
+                .btn-primary.period-btn {
+                    background-color: #007bff;
+                    border-color: #007bff;
+                    color: white;
+                }
+                
+                .btn-outline-warning.period-btn {
+                    border-color: #ffc107;
+                    color: #ffc107;
+                    background-color: transparent;
+                }
+                
+                .btn-outline-warning.period-btn:hover {
+                    background-color: #ffc107;
+                    color: #212529;
+                }
+                
+                .btn-warning.period-btn {
+                    background-color: #ffc107;
+                    border-color: #ffc107;
+                    color: #212529;
+                }
+                
+                .period-btn:active {
+                    transform: translateY(0);
+                    transition: transform 0.1s ease;
+                }
+                
+                .kpi-card .loading {
+                    transition: opacity 0.3s ease;
+                }
+                
+                .period-btn:focus {
+                    outline: none;
+                    box-shadow: 0 0 0 2px rgba(0,123,255,0.25);
+                }
+                
+                @media (max-width: 768px) {
+                    .period-buttons {
+                        flex-direction: column;
+                        align-items: center;
+                    }
+                    
+                    .period-btn {
+                        min-width: 200px;
+                        margin-bottom: 5px;
+                    }
+                }
+                
+                /* KPI Cards */
+                .dashboard-kpi-section {
+                    margin-bottom: 30px;
+                }
+                
+                .kpi-card {
+                    border: none;
+                    border-radius: 15px;
+                    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+                    transition: all 0.3s ease;
+                    margin-bottom: 25px;
+                    position: relative;
+                    overflow: hidden;
+                    animation: slideInRight 0.6s ease-out;
+                }
+                
+                .kpi-card:hover {
+                    transform: translateY(-3px);
+                    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+                    animation: pulse 0.6s ease-in-out;
+                }
+                
+                .kpi-card:nth-child(1) { animation-delay: 0.1s; }
+                .kpi-card:nth-child(2) { animation-delay: 0.2s; }
+                .kpi-card:nth-child(3) { animation-delay: 0.3s; }
+                .kpi-card:nth-child(4) { animation-delay: 0.4s; }
+                
+                .kpi-card .card-body {
+                    padding: 30px;
+                    display: flex;
+                    align-items: center;
+                }
+                
+                .kpi-icon {
+                    font-size: 2.5rem;
+                    margin-right: 20px;
+                    opacity: 0.8;
+                }
+                
+                .kpi-icon-wrapper {
+                    width: 70px;
+                    height: 70px;
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    margin-bottom: 20px;
+                    font-size: 2rem;
+                    background: rgba(255, 255, 255, 0.2);
+                    color: white;
+                    backdrop-filter: blur(10px);
+                    border: 2px solid rgba(255, 255, 255, 0.3);
+                }
+                
+                .kpi-icon-wrapper.orders {
+                    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+                }
+                
+                .kpi-icon-wrapper.revenue {
+                    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+                }
+                
+                .kpi-icon-wrapper.aov {
+                    box-shadow: 0 4px 15px rgba(255, 193, 7, 0.3);
+                }
+                
+                .kpi-icon-wrapper.conversion {
+                    box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3);
+                }
+                
+                .kpi-content {
+                    flex: 1;
+                }
+                
+                .kpi-value {
+                    font-size: 2rem;
+                    font-weight: bold;
+                    margin: 0;
+                    line-height: 1.2;
+                }
+                
+                .kpi-label {
+                    color: #6c757d;
+                    margin: 5px 0 10px 0;
+                    font-size: 0.9rem;
+                }
+                
+                .kpi-growth {
+                    font-size: 0.85rem;
+                    font-weight: 600;
+                }
+                
+                .growth-positive {
+                    color: #28a745;
+                }
+                
+                .growth-negative {
+                    color: #dc3545;
+                }
+                
+                /* KPI Card Colors */
+                .kpi-orders {
+                    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+                    color: white;
+                }
+                
+                .kpi-revenue {
+                    background: linear-gradient(135deg, #007bff 0%, #6610f2 100%);
+                    color: white;
+                }
+                
+                .kpi-aov {
+                    background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%);
+                    color: white;
+                }
+                
+                .kpi-conversion {
+                    background: linear-gradient(135deg, #dc3545 0%, #e83e8c 100%);
+                    color: white;
+                }
+                
+                /* Charts Section Styles */
+                .dashboard-charts-wrapper {
+                    margin-top: 40px;
+                }
+                
+                .section-header {
+                    text-align: center;
+                    margin-bottom: 40px;
+                }
+                
+                .section-header h3 {
+                    font-size: 2.2rem;
+                    font-weight: 300;
+                    color: #495057;
+                    margin-bottom: 10px;
+                }
+                
+                .section-subtitle {
+                    color: #6c757d;
+                    font-size: 1.1rem;
+                    margin: 0;
+                }
+                
+                .dashboard-charts-section {
+                    margin-bottom: 30px;
+                }
+                
+                /* Chart Card Styles */
+                .chart-card {
+                    border: none;
+                    border-radius: 15px;
+                    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+                    transition: all 0.3s ease;
+                    margin-bottom: 30px;
+                    overflow: hidden;
+                    background: white;
+                    animation: fadeInUp 0.8s ease-out;
+                }
+                
+                .chart-card:hover {
+                    transform: translateY(-3px);
+                    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+                    animation: pulse 0.6s ease-in-out;
+                }
+                
+                .chart-card:nth-child(1) { animation-delay: 0.2s; }
+                .chart-card:nth-child(2) { animation-delay: 0.4s; }
+                .chart-card:nth-child(3) { animation-delay: 0.6s; }
+                .chart-card:nth-child(4) { animation-delay: 0.8s; }
+                
+                .chart-header {
+                    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+                    border-bottom: 1px solid #dee2e6;
+                    padding: 20px 25px;
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                }
+                
+                .chart-title-wrapper {
+                    display: flex;
+                    align-items: center;
+                }
+                
+                .chart-icon {
+                    font-size: 1.3rem;
+                    margin-right: 12px;
+                    color: #667eea;
+                }
+                
+                .chart-title {
+                    margin: 0;
+                    font-size: 1.2rem;
+                    font-weight: 600;
+                    color: #495057;
+                }
+                
+                .chart-actions {
+                    display: flex;
+                    gap: 8px;
+                }
+                
+                .chart-body {
+                    padding: 25px;
+                    background: white;
+                }
+                
+                .chart-container {
+                    position: relative;
+                    height: 300px;
+                    width: 100%;
+                }
+                
+                .chart-card .card-header {
+                    background: #f8f9fa;
+                    border-bottom: 1px solid #dee2e6;
+                    border-radius: 12px 12px 0 0;
+                    padding: 15px 20px;
+                }
+                
+                .chart-card .card-header h4 {
+                    margin: 0;
+                    color: #495057;
+                    font-size: 1.1rem;
+                }
+                
+                /* Specific Chart Card Colors */
+                .revenue-chart-card .chart-header {
+                    background: linear-gradient(135deg, rgba(0, 123, 255, 0.1) 0%, rgba(102, 126, 234, 0.1) 100%);
+                    border-bottom-color: rgba(0, 123, 255, 0.2);
+                }
+                
+                .status-chart-card .chart-header {
+                    background: linear-gradient(135deg, rgba(23, 162, 184, 0.1) 0%, rgba(32, 201, 151, 0.1) 100%);
+                    border-bottom-color: rgba(23, 162, 184, 0.2);
+                }
+                
+                .orders-chart-card .chart-header {
+                    background: linear-gradient(135deg, rgba(40, 167, 69, 0.1) 0%, rgba(32, 201, 151, 0.1) 100%);
+                    border-bottom-color: rgba(40, 167, 69, 0.2);
+                }
+                
+                .platform-chart-card .chart-header {
+                    background: linear-gradient(135deg, rgba(255, 193, 7, 0.1) 0%, rgba(253, 126, 20, 0.1) 100%);
+                    border-bottom-color: rgba(255, 193, 7, 0.2);
+                }
+                
+                /* Status Cards */
+                .dashboard-status-section {
+                    margin-bottom: 30px;
+                }
+                
+                .status-card {
+                    border: none;
+                    border-radius: 12px;
+                    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+                    transition: transform 0.2s;
+                    margin-bottom: 20px;
+                }
+                
+                .status-card:hover {
+                    transform: translateY(-2px);
+                }
+                
+                .status-btn {
+                    width: 100%;
+                    text-decoration: none;
+                    color: inherit;
+                    display: flex;
+                    align-items: center;
+                    padding: 20px;
+                }
+                
+                .status-btn:hover {
+                    text-decoration: none;
+                    color: inherit;
+                }
+                
+                .status-icon {
+                    font-size: 2rem;
+                    margin-right: 15px;
+                }
+                
+                .status-value {
+                    font-size: 1.8rem;
+                    font-weight: bold;
+                    margin: 0;
+                }
+                
+                .status-label {
+                    color: #6c757d;
+                    margin: 5px 0 0 0;
+                    font-size: 0.9rem;
+                }
+                
+                .status-pending {
+                    border-left: 4px solid #ffc107;
+                }
+                
+                .status-delivered {
+                    border-left: 4px solid #28a745;
+                }
+                
+                .status-cancelled {
+                    border-left: 4px solid #dc3545;
+                }
+                
+                /* Platform Cards */
+                .dashboard-platform-section {
+                    margin-bottom: 30px;
+                }
+                
+                .platform-card {
+                    border: none;
+                    border-radius: 12px;
+                    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+                    margin-bottom: 20px;
+                }
+                
+                .platform-card .card-header {
+                    background: #f8f9fa;
+                    border-bottom: 1px solid #dee2e6;
+                    border-radius: 12px 12px 0 0;
+                    padding: 15px 20px;
+                }
+                
+                .platform-stats {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                }
+                
+                .stat-item {
+                    text-align: center;
+                }
+                
+                .stat-label {
+                    display: block;
+                    color: #6c757d;
+                    font-size: 0.9rem;
+                    margin-bottom: 5px;
+                }
+                
+                .stat-value {
+                    display: block;
+                    font-size: 1.2rem;
+                    font-weight: bold;
+                    color: #495057;
+                }
+                
+                .platform-youcan {
+                    border-left: 4px solid #007bff;
+                }
+                
+                .platform-shopify {
+                    border-left: 4px solid #95bf47;
+                }
+                
+                /* Tables Section */
+                .dashboard-tables-section {
+                    margin-bottom: 30px;
+                }
+                
+                .table-card {
+                    border: none;
+                    border-radius: 12px;
+                    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+                    margin-bottom: 20px;
+                }
+                
+                .table-card .card-header {
+                    background: #f8f9fa;
+                    border-bottom: 1px solid #dee2e6;
+                    border-radius: 12px 12px 0 0;
+                    padding: 15px 20px;
+                }
+                
+                .table-card .card-header h4 {
+                    margin: 0;
+                    color: #495057;
+                    font-size: 1.1rem;
+                }
+                
+                .table-card .card-body {
+                    padding: 0;
+                }
+                
+                .table-card .o_list_view {
+                    margin: 0;
+                }
+                
+                .table-card .o_list_view .o_list_table {
+                    margin-bottom: 0;
+                }
+                
+                /* Button Styles */
+                .btn-primary {
+                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                    border: none;
+                    border-radius: 10px;
+                    padding: 12px 24px;
+                    font-weight: 600;
+                    font-size: 0.95rem;
+                    transition: all 0.3s ease;
+                    box-shadow: 0 2px 10px rgba(102, 126, 234, 0.3);
+                    position: relative;
+                    overflow: hidden;
+                }
+                
+                .btn-primary::before {
+                    content: '';
+                    position: absolute;
+                    top: 0;
+                    left: -100%;
+                    width: 100%;
+                    height: 100%;
+                    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+                    transition: left 0.5s;
+                }
+                
+                .btn-primary:hover::before {
+                    left: 100%;
+                }
+                
+                .btn-primary:hover {
+                    transform: translateY(-2px);
+                    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+                    background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+                }
+                
+                .btn-outline-primary {
+                    border: 2px solid #667eea;
+                    color: #667eea;
+                    border-radius: 10px;
+                    padding: 10px 20px;
+                    font-weight: 600;
+                    font-size: 0.9rem;
+                    transition: all 0.3s ease;
+                    background: transparent;
+                }
+                
+                .btn-outline-primary:hover {
+                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                    color: white;
+                    transform: translateY(-2px);
+                    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+                }
+                
+                .btn-success {
+                    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+                    border: none;
+                    border-radius: 10px;
+                    padding: 12px 24px;
+                    font-weight: 600;
+                    transition: all 0.3s ease;
+                    box-shadow: 0 2px 10px rgba(40, 167, 69, 0.3);
+                }
+                
+                .btn-success:hover {
+                    transform: translateY(-2px);
+                    box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+                }
+                
+                .btn-info {
+                    background: linear-gradient(135deg, #17a2b8 0%, #20c997 100%);
+                    border: none;
+                    border-radius: 10px;
+                    padding: 10px 18px;
+                    font-weight: 600;
+                    transition: all 0.3s ease;
+                    box-shadow: 0 2px 8px rgba(23, 162, 184, 0.3);
+                }
+                
+                .btn-info:hover {
+                    transform: translateY(-1px);
+                    box-shadow: 0 4px 15px rgba(23, 162, 184, 0.4);
+                }
+                
+                /* Header Actions */
+                .dashboard-header-actions {
+                    display: flex;
+                    gap: 15px;
+                    justify-content: center;
+                    flex-wrap: wrap;
+                    margin-top: 20px;
+                }
+                
+                .dashboard-header-actions .btn {
+                    min-width: 160px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 8px;
+                }
+                
+                /* Loading Animation */
+                @keyframes shimmer {
+                    0% {
+                        background-position: -200% 0;
+                    }
+                    100% {
+                        background-position: 200% 0;
+                    }
+                }
+                
+                .loading-shimmer {
+                    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+                    background-size: 200% 100%;
+                    animation: shimmer 2s infinite;
+                    opacity: 0.7;
+                    pointer-events: none;
+                }
+                
+                .loading-shimmer canvas {
+                    opacity: 0.3;
+                }
+                
+                /* Glassmorphism Effects */
+                .glass-effect {
+                    background: rgba(255, 255, 255, 0.25);
+                    backdrop-filter: blur(10px);
+                    border: 1px solid rgba(255, 255, 255, 0.18);
+                }
+                
+                /* Enhanced Shadows */
+                .shadow-glow {
+                    box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+                }
+                
+                /* Modern Glass Card Effects */
+                .modern-glass-card {
+                    background: rgba(255, 255, 255, 0.95);
+                    backdrop-filter: blur(20px);
+                    border: 1px solid rgba(255, 255, 255, 0.2);
+                    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+                    position: relative;
+                    overflow: hidden;
+                }
+                
+                .modern-glass-card::before {
+                    content: '';
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+                    pointer-events: none;
+                }
+                
+                .card-particles {
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+                                radial-gradient(circle at 40% 40%, rgba(120, 200, 255, 0.3) 0%, transparent 50%);
+                    animation: particleFloat 6s ease-in-out infinite;
+                    pointer-events: none;
+                }
+                
+                @keyframes particleFloat {
+                    0%, 100% { transform: translateY(0px) rotate(0deg); }
+                    33% { transform: translateY(-10px) rotate(120deg); }
+                    66% { transform: translateY(5px) rotate(240deg); }
+                }
+                
+                /* Modern KPI Styling */
+                .modern-kpi-header {
+                    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+                    border: none;
+                    padding: 20px 25px;
+                    position: relative;
+                    z-index: 2;
+                }
+                
+                .kpi-header-content {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                }
+                
+                .modern-icon-wrapper {
+                    width: 50px;
+                    height: 50px;
+                    border-radius: 15px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 1.5rem;
+                    color: white;
+                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+                    transition: all 0.3s ease;
+                }
+                
+                .modern-icon-wrapper:hover {
+                    transform: scale(1.1) rotate(5deg);
+                    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+                }
+                
+                .modern-kpi-title {
+                    margin: 0;
+                    font-size: 1.1rem;
+                    font-weight: 700;
+                    color: #2c3e50;
+                    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+                }
+                
+                .modern-kpi-body {
+                    padding: 25px;
+                    position: relative;
+                    z-index: 2;
+                }
+                
+                .modern-kpi-content {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                }
+                
+                .modern-kpi-value {
+                    font-size: 2.5rem;
+                    font-weight: 800;
+                    color: #2c3e50;
+                    margin: 0;
+                    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                    -webkit-background-clip: text;
+                    -webkit-text-fill-color: transparent;
+                    background-clip: text;
+                }
+                
+                .modern-kpi-growth {
+                    font-size: 0.9rem;
+                    font-weight: 600;
+                    padding: 5px 12px;
+                    border-radius: 20px;
+                    background: rgba(40, 167, 69, 0.1);
+                    color: #28a745;
+                    border: 1px solid rgba(40, 167, 69, 0.2);
+                }
+                
+                /* Modern Chart Styling */
+                .modern-chart-header {
+                    background: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%);
+                    border: none;
+                    padding: 20px 25px;
+                    position: relative;
+                    z-index: 2;
+                }
+                
+                .chart-header-content {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                }
+                
+                .chart-title-section {
+                    display: flex;
+                    align-items: center;
+                }
+                
+                .chart-icon-wrapper {
+                    width: 45px;
+                    height: 45px;
+                    border-radius: 12px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 1.3rem;
+                    color: white;
+                    margin-right: 15px;
+                    transition: all 0.3s ease;
+                }
+                
+                .revenue-icon {
+                    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+                    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+                }
+                
+                .status-icon {
+                    background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+                    box-shadow: 0 4px 15px rgba(23, 162, 184, 0.3);
+                }
+                
+                .orders-icon {
+                    background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%);
+                    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+                }
+                
+                .platform-icon {
+                    background: linear-gradient(135deg, #ffc107 0%, #e0a800 100%);
+                    box-shadow: 0 4px 15px rgba(255, 193, 7, 0.3);
+                }
+                
+                .modern-chart-title {
+                    margin: 0;
+                    font-size: 1.2rem;
+                    font-weight: 700;
+                    color: #2c3e50;
+                    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+                }
+                
+                .modern-chart-actions {
+                    display: flex;
+                    gap: 10px;
+                }
+                
+                .modern-chart-body {
+                    padding: 25px;
+                    position: relative;
+                    z-index: 2;
+                    background: rgba(255, 255, 255, 0.5);
+                }
+                
+                /* Modern Status Card Styling */
+                .modern-status-btn {
+                    width: 100%;
+                    text-decoration: none;
+                    color: inherit;
+                    display: flex;
+                    align-items: center;
+                    padding: 25px;
+                    border: none;
+                    background: transparent;
+                    transition: all 0.3s ease;
+                    position: relative;
+                    z-index: 2;
+                }
+                
+                .modern-status-btn:hover {
+                    text-decoration: none;
+                    color: inherit;
+                    transform: scale(1.02);
+                }
+                
+                .pending-icon {
+                    background: linear-gradient(135deg, #ffc107 0%, #e0a800 100%);
+                    box-shadow: 0 4px 15px rgba(255, 193, 7, 0.3);
+                }
+                
+                .delivered-icon {
+                    background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%);
+                    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+                }
+                
+                .cancelled-icon {
+                    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+                    box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3);
+                }
+                
+                .modern-status-content {
+                    margin-left: 20px;
+                    flex: 1;
+                }
+                
+                .modern-status-value {
+                    font-size: 2.2rem;
+                    font-weight: 800;
+                    margin: 0;
+                    color: #2c3e50;
+                    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+                }
+                
+                .modern-status-label {
+                    color: #6c757d;
+                    margin: 8px 0 0 0;
+                    font-size: 1rem;
+                    font-weight: 600;
+                    text-transform: uppercase;
+                    letter-spacing: 0.5px;
+                }
+                
+                /* Modern Platform Card Styling */
+                .modern-platform-header {
+                    background: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%);
+                    border: none;
+                    padding: 20px 25px;
+                    position: relative;
+                    z-index: 2;
+                }
+                
+                .platform-header-content {
+                    display: flex;
+                    align-items: center;
+                }
+                
+                .platform-icon-wrapper {
+                    width: 45px;
+                    height: 45px;
+                    border-radius: 12px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 1.3rem;
+                    color: white;
+                    margin-right: 15px;
+                    transition: all 0.3s ease;
+                }
+                
+                .youcan-icon {
+                    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+                    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+                }
+                
+                .shopify-icon {
+                    background: linear-gradient(135deg, #95bf47 0%, #7ba428 100%);
+                    box-shadow: 0 4px 15px rgba(149, 191, 71, 0.3);
+                }
+                
+                .modern-platform-title {
+                    margin: 0;
+                    font-size: 1.2rem;
+                    font-weight: 700;
+                    color: #2c3e50;
+                    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+                }
+                
+                .modern-platform-body {
+                    padding: 25px;
+                    position: relative;
+                    z-index: 2;
+                }
+                
+                .modern-platform-stats {
+                    display: flex;
+                    justify-content: space-around;
+                    align-items: center;
+                }
+                
+                .modern-stat-item {
+                    text-align: center;
+                    flex: 1;
+                }
+                
+                .modern-stat-label {
+                    display: block;
+                    color: #6c757d;
+                    font-size: 0.95rem;
+                    font-weight: 600;
+                    margin-bottom: 8px;
+                    text-transform: uppercase;
+                    letter-spacing: 0.5px;
+                }
+                
+                .modern-stat-value {
+                    display: block;
+                    font-size: 1.5rem;
+                    font-weight: 800;
+                    color: #2c3e50;
+                    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+                }
+                
+                /* Modern Table Styling */
+                .modern-table-header {
+                    background: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%);
+                    border: none;
+                    padding: 20px 25px;
+                    position: relative;
+                    z-index: 2;
+                }
+                
+                .table-header-content {
+                    display: flex;
+                    align-items: center;
+                }
+                
+                .table-icon-wrapper {
+                    width: 45px;
+                    height: 45px;
+                    border-radius: 12px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 1.3rem;
+                    color: white;
+                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+                    margin-right: 15px;
+                    transition: all 0.3s ease;
+                }
+                
+                .modern-table-title {
+                    margin: 0;
+                    font-size: 1.2rem;
+                    font-weight: 700;
+                    color: #2c3e50;
+                    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+                }
+                
+                .modern-table-body {
+                    padding: 0;
+                    position: relative;
+                    z-index: 2;
+                    background: rgba(255, 255, 255, 0.7);
+                }
+                
+                /* Responsive Design */
+                @media (max-width: 768px) {
+                    .dashboard-container {
+                        padding: 15px;
+                    }
+                    
+                    .dashboard-title {
+                        font-size: 2.2rem;
+                    }
+                    
+                    .dashboard-subtitle {
+                        font-size: 1rem;
+                    }
+                    
+                    .kpi-card .card-body {
+                        flex-direction: column;
+                        text-align: center;
+                        padding: 20px;
+                    }
+                    
+                    .kpi-icon {
+                        margin-right: 0;
+                        margin-bottom: 15px;
+                    }
+                    
+                    .kpi-value {
+                        font-size: 1.6rem;
+                    }
+                    
+                    .platform-stats {
+                        flex-direction: column;
+                        gap: 15px;
+                    }
+                    
+                    .chart-container {
+                        height: 250px;
+                    }
+                    
+                    .dashboard-header-actions {
+                        flex-direction: column;
+                        align-items: center;
+                    }
+                    
+                    .dashboard-header-actions .btn {
+                        width: 100%;
+                        max-width: 280px;
+                    }
+                    
+                    .section-header h3 {
+                        font-size: 1.8rem;
+                    }
+                }
+                
+                @media (max-width: 576px) {
+                    .dashboard-filter-section {
+                        padding: 20px;
+                    }
+                    
+                    .period-filter-radio {
+                        flex-direction: column;
+                        gap: 10px;
+                    }
+                    
+                    .kpi-card .card-body {
+                        padding: 15px;
+                    }
+                    
+                    .chart-body {
+                        padding: 15px;
+                    }
+                    
+                    .chart-container {
+                        height: 200px;
+                    }
+                }
+            </style>
+            
+            <!-- Load external dashboard initialization script -->
+            <script type="text/javascript" src="/ecommerce_connector/static/src/js/dashboard_simple.js"></script>
+            
+            <!-- Global error handler for browser extension errors -->
+            <script type="text/javascript">
+                <![CDATA[
+                // Comprehensive error suppression for browser extensions and connection issues
+                window.addEventListener('unhandledrejection', function(event) {
+                    if (event.reason && event.reason.message) {
+                        const message = event.reason.message;
+                        if (message.includes('Receiving end does not exist') ||
+                            message.includes('Could not establish connection') ||
+                            message.includes('UncaughtPromiseError') ||
+                            message.includes('extension') ||
+                            message.includes('NetworkError') ||
+                            message.includes('Failed to fetch') ||
+                            message.includes('ERR_NETWORK') ||
+                            message.includes('ERR_INTERNET_DISCONNECTED') ||
+                            message.includes('ERR_CONNECTION_REFUSED') ||
+                            message.includes('ERR_CONNECTION_RESET') ||
+                            message.includes('ERR_CONNECTION_TIMED_OUT') ||
+                            message.includes('ERR_NAME_NOT_RESOLVED') ||
+                            message.includes('chrome-extension') ||
+                            message.includes('moz-extension') ||
+                            message.includes('safari-extension')) {
+                            event.preventDefault();
+                            console.warn('Browser extension/connection error suppressed:', message);
+                            return false;
+                        }
+                    }
+                    // Also check for specific error types
+                    if (event.reason && event.reason.name && 
+                        (event.reason.name === 'NetworkError' ||
+                         event.reason.name === 'TypeError' && event.reason.message && event.reason.message.includes('fetch') ||
+                         event.reason.name === 'AbortError')) {
+                        event.preventDefault();
+                        console.warn('Network/connection promise rejection suppressed:', event.reason.name, event.reason.message);
+                        return false;
+                    }
+                    // Let other errors through but don't break the dashboard
+                    console.warn('Unhandled promise rejection (non-critical):', event.reason);
+                    event.preventDefault(); // Prevent default error handling to avoid breaking dashboard
+                });
+                
+                // Handle general errors
+                window.addEventListener('error', function(event) {
+                    if (event.message && 
+                        (event.message.includes('Receiving end does not exist') ||
+                         event.message.includes('Could not establish connection') ||
+                         event.message.includes('UncaughtPromiseError') ||
+                         event.message.includes('extension') ||
+                         event.message.includes('NetworkError') ||
+                         event.message.includes('Failed to fetch') ||
+                         event.message.includes('ERR_NETWORK') ||
+                         event.message.includes('chrome-extension') ||
+                         event.message.includes('moz-extension') ||
+                         event.message.includes('safari-extension'))) {
+                        event.preventDefault();
+                        console.warn('Browser extension/connection error suppressed:', event.message);
+                        return false;
+                    }
+                });
+                
+                // Enhanced console error suppression
+                const originalConsoleError = console.error;
+                console.error = function(...args) {
+                    const message = args.join(' ');
+                    if (message.includes('UncaughtPromiseError') ||
+                        message.includes('Could not establish connection') ||
+                        message.includes('Receiving end does not exist') ||
+                        message.includes('NetworkError') ||
+                        message.includes('Failed to fetch') ||
+                        message.includes('ERR_NETWORK') ||
+                        message.includes('chrome-extension') ||
+                        message.includes('moz-extension') ||
+                        message.includes('safari-extension') ||
+                        message.includes('extension')) {
+                        console.warn('Console error suppressed:', message);
+                        return;
+                    }
+                    originalConsoleError.apply(console, args);
+                };
+                
+                // Additional promise rejection handler to catch all promise errors
+                if (typeof Promise !== 'undefined') {
+                    const originalThen = Promise.prototype.then;
+                    Promise.prototype.then = function(onFulfilled, onRejected) {
+                        return originalThen.call(this, onFulfilled, function(reason) {
+                            if (reason && reason.message && 
+                                (reason.message.includes('Receiving end does not exist') ||
+                                 reason.message.includes('Could not establish connection') ||
+                                 reason.message.includes('UncaughtPromiseError') ||
+                                 reason.message.includes('extension'))) {
+                                console.warn('Promise rejection suppressed in then:', reason.message);
+                                return null; // Return null instead of rejecting
+                            }
+                            if (onRejected) {
+                                return onRejected(reason);
+                            }
+                            throw reason;
+                        });
+                    };
+                }
+                ]]>
+            </script>
+        </xpath>
+    </template>
+
+</odoo>

@@ -1,0 +1,25 @@
+<odoo>
+    <!-- ajoute filtre / champ dans les bons formulaires -->
+    <record id="view_sale_order_form_ecom" model="ir.ui.view">
+        <field name="name">sale.order.form.ecom</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="ecom_connector_id"
+       readonly="state not in ('draft','sent')"/>
+
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree/field[@name='product_id']"
+                   position="attributes">
+                <attribute name="domain">
+                    [
+                        '|',
+                        ('ecom_product_ids','=',False),
+                        ('ecom_product_ids.connector_id','=',parent.ecom_connector_id)
+                    ]
+                </attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>
