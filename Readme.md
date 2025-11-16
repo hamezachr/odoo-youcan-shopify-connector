@@ -1,4 +1,4 @@
-# 🛒 Odoo 17 E-commerce AI Connector  
+# 🛒 Odoo 17 E-commerce AI Connector   
 
 <p align="center">
   <img src="docs/dashboard.png" alt="Dashboard Screenshot" width="600"/>
